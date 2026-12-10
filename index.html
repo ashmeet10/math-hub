@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practise BODMAS with endless randomly generated questions.">
+  <title>BODMAS Practice</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card" id="card">
+    <header>
+      <h1>BODMAS Practice</h1>
+      <p class="hint">Brackets → Orders → Division / Multiplication → Addition / Subtraction</p>
+      <div class="stats" aria-live="polite">
+        <span>✅ <b id="correct">0</b></span>
+        <span>❌ <b id="wrong">0</b></span>
+        <span>🔥 <b id="streak">0</b></span>
+      </div>
+    </header>
+
+    <p class="question" id="question" aria-live="polite"></p>
+
+    <form id="form" autocomplete="off">
+      <input id="answer" type="text" inputmode="numeric" pattern="-?[0-9]*" maxlength="6"
+             placeholder="Your answer" aria-label="Your answer" required>
+      <button type="submit" id="submit">Check</button>
+    </form>
+
+    <div class="feedback" id="feedback" aria-live="assertive"></div>
+    <ol class="steps" id="steps"></ol>
+    <button type="button" id="next" class="next" hidden>Next question →</button>
+  </main>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+  <script src="app.js"></script>
+</body>
+</html>
