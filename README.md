@@ -2,7 +2,9 @@
 
 A touch-friendly maths playground. High-five Navi, a young Sikh guide, for a finger-counting riddle. Explore Bracket Mountain and Fraction Cove on the illustrated map; tap, hover or focus a trail for a preview. Both activities generate questions in the browser without a question bank or saved student data.
 
-**Live:** https://ashmeet10.github.io/bodmas-practice/
+**Live:** [Navi’s Number Park](https://ashmeet10.github.io/math-hub/)
+
+**Access:** The GitHub Pages site is public. Anyone with a lesson URL can open it without signing in. To limit access to a class, use a host that checks sign-in and class membership before serving any page or asset, then disable the public Pages deployment.
 
 ## Fraction Studio
 
