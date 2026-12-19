@@ -10,8 +10,7 @@
   const SQUARE_CHANCE = 0.12;    // occasional "Orders" term, e.g. 3²
   const SEEN_LIMIT = 2000;       // bounded in-memory uniqueness window
   const NEXT_DELAY_OK = 1300;
-  const NEXT_DELAY_BAD = 4500;
-  const CONFETTI_COUNT = 36;
+  const PARTICLE_COUNT = 20;
 
   const PREC = { '+': 1, '−': 1, '×': 2, '÷': 2 };
   const OPS = ['+', '−', '×', '÷'];
@@ -50,14 +49,14 @@
     return res < 0 || res > MAX_INTERMEDIATE ? NaN : res;
   }
 
-  // Renders with only the brackets that are actually required.
-  // Marks nodes that are bracketed (used to order solution steps).
+  // Show right-hand groups at equal precedence so the printed question
+  // and its worked steps agree on left-to-right evaluation.
   function render(t, parentOp, isRight) {
     if (isLeaf(t)) return t.sq ? t.v + '²' : String(t.v);
     const s = render(t.l, t.op, false) + ' ' + t.op + ' ' + render(t.r, t.op, true);
     const p = PREC[t.op];
     const pp = parentOp ? PREC[parentOp] : 0;
-    t.br = p < pp || (p === pp && isRight && (parentOp === '−' || parentOp === '÷'));
+    t.br = p < pp || (p === pp && isRight);
     return t.br ? '(' + s + ')' : s;
   }
 
@@ -103,36 +102,22 @@
     return isLeaf(t) ? { v: t.v, sq: t.sq } : { op: t.op, l: clone(t.l), r: clone(t.r) };
   }
 
-  function squaresFirst(t) {
-    if (isLeaf(t)) {
-      if (t.sq) { t.v *= t.v; t.sq = false; return true; }
-      return false;
+  const action = { '+': 'Add', '−': 'Subtract', '×': 'Multiply', '÷': 'Divide' };
+
+  function nextOperation(tree) {
+    let best;
+    function visit(node, depth) {
+      if (node.br) depth++;
+      if (!isLeaf(node)) {
+        visit(node.l, depth);
+        visit(node.r, depth);
+        if (!isLeaf(node.l) || node.l.sq || !isLeaf(node.r) || node.r.sq) return;
+      } else if (!node.sq) return;
+      const priority = depth * 4 + (node.sq ? 3 : PREC[node.op]);
+      if (!best || priority > best.priority) best = { node, depth, priority };
     }
-    const a = squaresFirst(t.l);
-    const b = squaresFirst(t.r);
-    return a || b;
-  }
-
-  // Collect nodes whose operands are both plain numbers (ready to compute).
-  function ready(t, out) {
-    if (isLeaf(t)) return out;
-    ready(t.l, out);
-    if (isLeaf(t.l) && isLeaf(t.r) && !t.l.sq && !t.r.sq) out.push(t);
-    ready(t.r, out);
-    return out;
-  }
-
-  // Brackets first, then ÷/×, then +/−; left to right within a level.
-  function stepOnce(t) {
-    if (squaresFirst(t)) return t;
-    const cands = ready(t, []);
-    let best = cands[0];
-    const score = (n) => (n.br ? 10 : 0) + PREC[n.op];
-    for (const c of cands) if (score(c) > score(best)) best = c;
-    const v = evaluate(best);
-    delete best.op; delete best.l; delete best.r; delete best.br;
-    best.v = v;
-    return t;
+    visit(tree, 0);
+    return best;
   }
 
   function solutionSteps(tree) {
@@ -140,8 +125,13 @@
     const steps = [];
     render(t, null, false);
     while (!isLeaf(t) || t.sq) {
-      stepOnce(t);
-      steps.push('= ' + render(t, null, false));
+      const { node, depth } = nextOperation(t);
+      const value = evaluate(node);
+      const label = (depth ? 'Inside brackets · ' : '') + (node.sq ? 'Square' : action[node.op]);
+      const calculation = render(node, null, false) + ' = ' + value;
+      delete node.op; delete node.l; delete node.r; delete node.br; delete node.sq;
+      node.v = value;
+      steps.push({ label, calculation, remaining: node === t ? '' : render(t, null, false) });
     }
     return steps;
   }
@@ -150,6 +140,7 @@
   const $ = (id) => document.getElementById(id);
   const card = $('card'), qEl = $('question'), form = $('form'), input = $('answer');
   const submitBtn = $('submit'), feedback = $('feedback'), stepsEl = $('steps'), nextBtn = $('next');
+  const review = $('review'), reviewTitle = $('review-title');
   const scoreEls = { correct: $('correct'), wrong: $('wrong'), streak: $('streak') };
   const confettiEl = $('confetti');
   const score = { correct: 0, wrong: 0, streak: 0 };
@@ -160,48 +151,90 @@
   let locked = false;
 
   // Fixed pool of confetti pieces, reused on every celebration.
-  const COLORS = ['#22c55e', '#6366f1', '#f59e0b', '#ec4899', '#06b6d4', '#facc15'];
+  const COLORS = ['#fbb871', '#ff99a7', '#86ddd1', '#c4b8ff', '#fff1ab'];
+  const styles = ['confetti', 'stars', 'bubbles', 'streamers', 'firework', 'ripples',
+    'speedlines', 'petals', 'hearts', 'comets', 'pinwheel'];
+  const bag = [];
+  let lastStyle;
   const pieces = [];
-  for (let i = 0; i < CONFETTI_COUNT; i++) {
+  for (let i = 0; i < PARTICLE_COUNT; i++) {
     const el = document.createElement('i');
-    el.style.background = COLORS[i % COLORS.length];
+    el.style.color = COLORS[i % COLORS.length];
+    el.style.setProperty('--angle', (360 * i / PARTICLE_COUNT) + 'deg');
     confettiEl.appendChild(el);
     pieces.push(el);
   }
 
   function celebrate() {
     if (reduceMotion.matches) return;
-    for (const el of pieces) {
-      el.style.left = rand(0, 100) + 'vw';
-      el.style.setProperty('--x', rand(-120, 120) + 'px');
-      el.style.setProperty('--r', rand(180, 900) + 'deg');
-      el.style.setProperty('--d', (1 + Math.random()).toFixed(2) + 's');
-      el.style.setProperty('--delay', (Math.random() * 0.3).toFixed(2) + 's');
+    if (!bag.length) {
+      bag.push(...styles);
+      for (let i = bag.length - 1; i > 0; i--) {
+        const j = rand(0, i);
+        [bag[i], bag[j]] = [bag[j], bag[i]];
+      }
+      const end = bag.length - 1;
+      if (bag[end] === lastStyle) [bag[0], bag[end]] = [bag[end], bag[0]];
     }
-    confettiEl.classList.remove('go');
-    void confettiEl.offsetWidth; // restart animation
-    confettiEl.classList.add('go');
+    lastStyle = bag.pop();
+    for (const el of pieces) {
+      el.style.setProperty('--left', rand(0, 98) + '%');
+      el.style.setProperty('--top', rand(2, 94) + '%');
+      el.style.setProperty('--dx', rand(-40, 40) + 'px');
+      el.style.setProperty('--spin', rand(90, 430) + 'deg');
+      el.style.setProperty('--delay', rand(0, 160) + 'ms');
+    }
+    confettiEl.dataset.style = lastStyle;
   }
 
   function updateScore() {
     for (const k in score) scoreEls[k].textContent = score[k];
   }
 
-  function next() {
+  function next(focusAnswer = true) {
     clearTimeout(timer);
     timer = 0;
     current = generate();
     card.classList.remove('correct', 'wrong');
-    confettiEl.classList.remove('go');
+    delete confettiEl.dataset.style;
     qEl.textContent = current.text + ' = ?';
+    $('round').textContent = String(1 + score.correct + score.wrong).padStart(2, '0');
     feedback.textContent = '';
-    stepsEl.textContent = '';
-    nextBtn.hidden = true;
+    review.hidden = true;
+    stepsEl.replaceChildren();
+    $('attempt').textContent = '';
+    $('result').textContent = '';
+    form.hidden = false;
     input.value = '';
     input.disabled = false;
     submitBtn.disabled = false;
     locked = false;
-    input.focus();
+    if (focusAnswer) input.focus();
+  }
+
+  function showReview(attempt) {
+    feedback.textContent = '';
+    $('attempt').textContent = attempt;
+    $('result').textContent = current.ans;
+    const frag = document.createDocumentFragment();
+    for (const step of solutionSteps(current.tree)) {
+      const li = document.createElement('li');
+      const label = document.createElement('span');
+      label.textContent = step.label;
+      const calculation = document.createElement('strong');
+      calculation.textContent = step.calculation;
+      li.append(label, calculation);
+      if (step.remaining) {
+        const remaining = document.createElement('small');
+        remaining.textContent = 'Now: ' + step.remaining;
+        li.appendChild(remaining);
+      }
+      frag.appendChild(li);
+    }
+    stepsEl.replaceChildren(frag);
+    form.hidden = true;
+    review.hidden = false;
+    reviewTitle.focus();
   }
 
   form.addEventListener('submit', (e) => {
@@ -215,34 +248,23 @@
     locked = true;
     input.disabled = true;
     submitBtn.disabled = true;
-    card.classList.remove('correct', 'wrong');
-    void card.offsetWidth;
-
     if (Number(raw) === current.ans) {
       score.correct++; score.streak++;
       card.classList.add('correct');
-      feedback.textContent = pick(['Correct! 🎉', 'Brilliant! ⭐', 'Spot on! ✅', 'Nailed it! 🚀']);
+      feedback.textContent = pick(['Correct! Nicely done.', 'Spot on! That’s correct.', 'Correct! Great work.']);
       celebrate();
       timer = setTimeout(next, NEXT_DELAY_OK);
     } else {
       score.wrong++; score.streak = 0;
       card.classList.add('wrong');
-      feedback.textContent = 'Not quite — the answer is ' + current.ans;
-      const frag = document.createDocumentFragment();
-      for (const s of solutionSteps(current.tree)) {
-        const li = document.createElement('li');
-        li.textContent = s;
-        frag.appendChild(li);
-      }
-      stepsEl.appendChild(frag);
-      nextBtn.hidden = false;
-      nextBtn.focus();
-      timer = setTimeout(next, NEXT_DELAY_BAD);
+      showReview(raw);
     }
     updateScore();
   });
 
-  nextBtn.addEventListener('click', next);
+  nextBtn.addEventListener('click', () => {
+    if (!review.hidden) next();
+  });
 
-  next();
+  next(!window.matchMedia('(pointer: coarse)').matches);
 })();

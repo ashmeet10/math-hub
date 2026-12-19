@@ -7,13 +7,30 @@ Endless, randomly generated BODMAS (order of operations) questions for students.
 ## Features
 - **No question bank** – every question is built procedurally as a random expression tree (3–5 small whole numbers, `+ − × ÷`, brackets where needed, occasional squares).
 - **Not too hard** – answers and every intermediate step are whole numbers between 0 and 999, final answers ≤ 200, divisions are always exact.
-- **Unique** – recently shown questions are tracked in a bounded in-memory set (max 2000), so nothing repeats in a session.
-- **Feedback** – correct: pop + confetti, then next question. Wrong: shake, correct answer with a step-by-step BODMAS solution, then next question.
+- **Recent questions** – a bounded in-memory set avoids repeating the last 2,000 questions.
+- **Correct answer** – a short celebration, then the next question. Confetti and ten other effects play in shuffled order; reduced-motion mode uses text feedback instead.
+- **Wrong answer** – the original expression, submitted answer, correct answer and numbered calculations stay on screen. Only **Next question** ends the review.
+- **Tablet and phone layout** – the order guide sits beside the worksheet on iPad and below it on smaller screens. Touch targets are at least 48 CSS pixels tall.
 - **No data stored** – no cookies, localStorage, network calls or analytics. Refreshing resets everything.
-- **Lightweight** – plain HTML/CSS/JS, no dependencies, fixed reusable confetti pool, single timer, respects `prefers-reduced-motion`.
+- **Lightweight** – plain HTML/CSS/JS, no production dependencies. All celebrations reuse 20 particles. Only correct answers schedule a timer.
 
 ## Run locally
 ```sh
 python3 -m http.server
 ```
 Then open http://localhost:8000.
+
+## Mobile and memory checks
+With the local server running, use Node 20+ in a second terminal:
+
+```sh
+cd tests
+npm ci
+npx playwright install --with-deps chromium webkit
+npm test
+ENGINE=webkit npm test
+```
+
+The touch tests exercise iPad portrait and landscape, iPhone, and a 320-pixel layout. They advance the clock one minute during a wrong-answer review, check the worked arithmetic, and exercise every celebration and reduced motion.
+
+The Chromium memory test drives 6,000 mixed submissions per device profile using accelerated feedback timers. After 3,000 warm-up rounds, it samples the garbage-collected JS heap, DOM nodes and event listeners every 1,000 rounds. It flags growth of 1 MiB or more above the warm heap, more than five additional nodes, or more than two additional listeners. These are browser-emulation measurements, not physical iOS memory readings.
