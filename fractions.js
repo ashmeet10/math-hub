@@ -1,10 +1,17 @@
 import { compare, createPractice, format, parseAnswer } from './fraction-math.js';
+import { setupClue } from './navi.js';
 
 const byId = id => document.getElementById(id);
-const mode = byId('mode'), form = byId('fraction-form'), input = byId('value');
+const skills = byId('skills'), form = byId('fraction-form'), input = byId('value');
 const review = byId('fraction-review'), choices = byId('choices');
 const generate = createPractice();
 let current, reviewedGuess;
+const resetClue = setupClue(() => {
+  const { a, b, d, comparison, op } = current;
+  const move = comparison ? `Which strip has ${op === 'bigger' ? 'more' : 'fewer'} filled boxes?` :
+    op === 'add' ? 'Join the filled pieces from both strips.' : 'Start with the first strip. Cross out the second amount.';
+  return `Picture ${format(a)} and ${format(b)}. Cut each whole into ${d} equal boxes. ${move}`;
+});
 
 function typeset(value) {
   const group = document.createElement('span'), stack = document.createElement('span');
@@ -22,7 +29,12 @@ function typeset(value) {
 
 function next(focus = false) {
   reviewedGuess = null;
-  current = generate(mode.value);
+  const skill = skills.querySelector('input:checked');
+  current = generate(skill.value);
+  const label = skill.labels[0];
+  byId('game-name').textContent = `${label.querySelector('strong').textContent} · ${label.querySelector('small').textContent}`;
+  resetClue();
+  byId('clue-box').hidden = false;
   const { a, b, op, comparison } = current;
   byId('models').replaceChildren();
   review.hidden = true;
@@ -100,6 +112,7 @@ function check(guess, submitted) {
   const difference = compare(guess, answer);
   reviewedGuess = guess;
   form.hidden = choices.hidden = true;
+  byId('clue-box').hidden = true;
   byId('outcome').textContent = difference ? 'Let’s look at the pieces.' : 'You’ve got it!';
   const intro = difference ? (comparison ? `You chose ${submitted}. ` :
     `Your answer, ${submitted}, is ${difference > 0 ? 'too large' : 'too small'}. `) : '';
@@ -138,6 +151,6 @@ byId('cuts').addEventListener('click', event => {
   event.currentTarget.setAttribute('aria-pressed', String(original));
   draw(original);
 });
-mode.addEventListener('change', () => next());
+skills.addEventListener('change', () => next());
 byId('another').addEventListener('click', () => next(true));
 next();

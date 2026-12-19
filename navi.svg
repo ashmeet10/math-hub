@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
-  <title>Aman, a smiling Sikh kid wearing a blue patka and waving hello</title>
+  <title>Navi, a smiling Sikh kid in a blue patka, ready for a high five</title>
+  <g id="portrait" fill="none">
   <circle cx="100" cy="100" r="95" fill="#ffdda5"/>
   <path d="M24 111h13m-7-7v14m120-79h9m-4-4v8" stroke="#fff9e6" stroke-width="4" stroke-linecap="round"/>
   <path d="M32 166q18-37 52-31h31q17 0 32 13l16-18 17 10-19 31q-6 10-19 5l-8-4 3 16q-49 18-88-8l1-10-9 7z" fill="#14877b"/>
@@ -18,7 +19,10 @@
   <ellipse cx="124" cy="104" rx="6" ry="3" fill="#d48662"/>
   <path d="M49 86q-9-18-1-38 6-14 24-19-2-16 17-17 17-2 22 15 36 4 33 47l-7 13-8-13q-19-7-32-14-17 14-40 16z" fill="#244c91"/>
   <path d="M49 67q41-6 68-34m-16 24q23 10 39 12M76 28q13-8 29-3" stroke="#4978b8" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g id="hand" fill="none">
   <path d="m158 133-3-7-6-8q-2-5 2-6 2-1 6 4l1-15q1-5 5-2l1 12 4-16q2-4 5 0l-2 17 6-13q3-4 5 0l-5 17 5-7q3-3 5 0l-5 13q-2 8-10 15l-1 4z" fill="#db9968"/>
   <path d="m157 132 16 6" stroke="#e4e6df" stroke-width="4" stroke-linecap="round"/>
   <path d="m163 84 1-7m11 10 5-7" stroke="#9e6124" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
 </svg>

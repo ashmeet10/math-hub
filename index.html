@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f6f5ee">
-  <meta name="description" content="Explore BODMAS and fractions with Aman, your MathHub practice buddy.">
+  <meta name="theme-color" content="#ebf8ff">
+  <meta name="description" content="Play with BODMAS and fractions in Navi’s Number Park.">
   <title>MathHub · Choose a lesson</title>
-  <link rel="icon" href="aman.svg" type="image/svg+xml">
+  <link rel="icon" href="navi.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="hub.css">
 </head>
@@ -14,34 +14,54 @@
   <main class="studio">
     <header class="masthead">
       <span class="brand"><span class="logo" aria-hidden="true">÷</span> MathHub</span>
-      <span class="edition">The practice room</span>
+      <span class="edition">Play map</span>
     </header>
     <section class="welcome">
-      <img class="portrait" src="aman.svg" alt="Aman, a Sikh kid in a blue patka, waving hello" width="160" height="160">
-      <div>
-        <p class="eyebrow">Meet your practice buddy</p>
-        <h1>Hi, I’m Aman!</h1>
-        <p>Let’s play with numbers. Pick a lesson and I’ll show you what we can figure out together.</p>
+      <svg class="park-scene" viewBox="0 0 700 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="park-art.svg#park"/></svg>
+      <div class="welcome-copy">
+        <p class="eyebrow">Welcome, explorer!</p>
+        <h1>Navi’s Number Park</h1>
+        <p class="speech" id="greeting" role="status">Hi, I’m Navi! Give me a high five, then pick a place to play.</p>
       </div>
+      <button id="high-five" type="button" aria-controls="greeting" aria-label="Give Navi a high five">
+        <svg viewBox="0 0 200 200" role="img" aria-label="Navi, a smiling Sikh kid in a blue patka"><use href="navi.svg#portrait"/><use class="navi-hand" href="navi.svg#hand"/></svg>
+        <span>High five!</span>
+      </button>
     </section>
-    <h2 class="section-title">Choose your lesson</h2>
-    <p class="subtitle">Tap or hover over a lesson for a peek, then open it when you’re ready.</p>
+    <h2 class="section-title">Where to first?</h2>
+    <p class="subtitle">Tap a picture for a peek. Pick an arrow to play.</p>
     <nav class="lessons" aria-label="Math lessons">
       <article class="lesson">
-        <p class="eyebrow">Notebook 01 · Number skills</p>
-        <h3><button class="preview" type="button" aria-controls="bodmas-peek" aria-expanded="false"><span class="tile" aria-hidden="true">( )</span><span>BODMAS<small>Preview lesson</small></span></button></h3>
+        <h3><button class="preview" type="button" aria-controls="bodmas-peek" aria-expanded="false">
+          <svg class="postcard" viewBox="0 0 400 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="park-art.svg#mountains"/></svg>
+          <span class="card-title"><small>Trail 1 · BODMAS</small>Bracket Mountain</span>
+        </button></h3>
         <a class="lesson-link" href="bodmas.html">Open BODMAS <span aria-hidden="true">→</span></a>
-        <p class="peek" id="bodmas-peek" hidden><img src="aman.svg" alt="" width="44" height="44"><span><b>Aman says</b>In 2 + 3 × 4, which part comes first? We’ll use brackets, squares and the order of operations to decide.</span></p>
+        <p class="peek" id="bodmas-peek" hidden><img src="navi.svg" alt="" width="44" height="44"><span><b>Navi says</b>In 2 + 3 × 4, which bit goes first? We’ll climb the mountain one move at a time.</span></p>
       </article>
       <article class="lesson apricot">
-        <p class="eyebrow">Notebook 02 · Parts of a whole</p>
-        <h3><button class="preview" type="button" aria-controls="fraction-peek" aria-expanded="false"><span class="tile" aria-hidden="true">½</span><span>Fraction Studio<small>Preview lesson</small></span></button></h3>
+        <h3><button class="preview" type="button" aria-controls="fraction-peek" aria-expanded="false">
+          <svg class="postcard" viewBox="0 0 400 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="park-art.svg#cove"/></svg>
+          <span class="card-title"><small>Trail 2 · Fraction Studio</small>Fraction Cove</span>
+        </button></h3>
         <a class="lesson-link" href="fractions.html">Open fractions <span aria-hidden="true">→</span></a>
-        <p class="peek" id="fraction-peek" hidden><img src="aman.svg" alt="" width="44" height="44"><span><b>Aman says</b>Is half a strip longer than two thirds? We’ll line up pieces to compare, add and subtract, even with whole strips.</span></p>
+        <p class="peek" id="fraction-peek" hidden><img src="navi.svg" alt="" width="44" height="44"><span><b>Navi says</b>Which is longer: half a strip or two thirds? Let’s line up the pieces and see!</span></p>
       </article>
     </nav>
   </main>
-  <script>
+  <script type="module">
+    import { onNaviTap } from './navi.js';
+    const lines = [
+      'High five! Five fingers make how many pairs? Tap my hand to find out.',
+      'Two pairs, with one finger left over! Ready for another?',
+      'Two hands, five fingers each. Tap to count them with me!',
+      'Five plus five makes ten. Double high five!'
+    ];
+    let turn = 0;
+    onNaviTap(document.getElementById('high-five'), () => {
+      document.getElementById('greeting').textContent = lines[turn];
+      turn = (turn + 1) % lines.length;
+    });
     for (const card of document.querySelectorAll('.lesson')) {
       const button = card.querySelector('.preview'), peek = card.querySelector('.peek');
       function show(open) {

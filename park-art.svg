@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none">
+  <defs>
+    <path id="cloud" d="M0 22C0 13 9 9 16 11 19-4 44-5 48 10 64 6 71 24 61 27H7Q0 27 0 22Z" fill="#fffdf3"/>
+    <path id="spark" d="m8 0 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#ffda50"/>
+    <g id="pine"><path d="M11 23h5v15h-5z" fill="#a5684a"/><path d="M14 0 2 20h5L0 29h27l-7-10h5z" fill="#24796a"/></g>
+    <g id="flag"><path d="M1 2v29" stroke="#333258" stroke-width="3"/><path d="m2 2 22 3-8 5 5 5-19-2Z" fill="#ff8059"/></g>
+    <g id="summit"><path d="m0 110 75-99a7 7 0 0 1 11 0l77 99Z" fill="#826acd"/><path d="m61 29 14-18a7 7 0 0 1 11 0l15 19-11-3-8 7-10-10Z" fill="#fff7e2"/></g>
+  </defs>
+  <symbol id="park" viewBox="0 0 700 230" fill="none">
+    <path fill="#adedef" d="M0 0h700v230H0z"/>
+    <circle cx="602" cy="48" r="32" fill="#ffe478"/>
+    <g stroke="#ffe478" stroke-width="4" stroke-linecap="round"><path d="m602 5 1-4m-45 47h-7m16-31-5-5m79 5 5-5m-6 66 5 5m2-36h7"/></g>
+    <use href="#cloud" x="85" y="33"/><use href="#cloud" x="366" y="23"/><use href="#cloud" x="644" y="82"/>
+    <path d="M0 177Q120 97 239 168t243-10q104-80 218-29v101H0Z" fill="#77cbbb"/>
+    <path d="M0 191q163-36 313 4t387-42v77H0Z" fill="#a6e17c"/>
+    <path d="M530 230q-75-18-27-33t-8-27q68 10 33 26t57 34" fill="#ffe3a2"/>
+    <use href="#pine" x="635" y="146"/><use href="#pine" transform="translate(662 150) scale(.8)"/>
+    <use href="#spark" x="280" y="49"/><use href="#spark" x="574" y="108"/>
+  </symbol>
+  <symbol id="mountains" viewBox="0 0 400 112" fill="none">
+    <path fill="#d9d4ff" d="M0 0h400v112H0z"/>
+    <use href="#cloud" transform="translate(28 19) scale(.7)"/><use href="#cloud" transform="translate(290 10) scale(.7)"/>
+    <use href="#summit" transform="translate(60 15) scale(.9)"/><use href="#summit" transform="translate(150 0)"/>
+    <use href="#flag" transform="translate(230 0) scale(.65)"/>
+    <path d="M0 93q85-39 180 3t220-20v36H0Z" fill="#75c5a5"/><path d="M187 112q-34-10 1-17t22-13q21 8-4 15t5 15" fill="#ffdf97"/>
+    <use href="#pine" x="25" y="70"/><use href="#pine" transform="translate(334 66) scale(.9)"/>
+    <use href="#spark" x="135" y="17"/><use href="#spark" x="355" y="42"/>
+  </symbol>
+  <symbol id="cove" viewBox="0 0 400 112" fill="none">
+    <path fill="#b9ebff" d="M0 0h400v112H0z"/><circle cx="300" cy="28" r="18" fill="#ffda60"/>
+    <use href="#cloud" transform="translate(65 13) scale(.68)"/><use href="#cloud" transform="translate(338 16) scale(.7)"/>
+    <path d="M0 73q50-13 100 0t100 0t100 0t100 0v39H0Z" fill="#50bccc"/>
+    <path d="M0 91q55-12 110 0t110 0t110 0t70 0" stroke="#c0f1ee" stroke-width="4"/>
+    <path d="M158 75h81l-14 14h-53Z" fill="#875744"/><path d="M199 18v58" stroke="#3a4767" stroke-width="4"/>
+    <path d="m194 19-36 50h36Z" fill="#ff785f"/><path d="m204 30 27 39h-27Z" fill="#fff1ba"/>
+    <path d="M273 112q66-32 127-24v24Z" fill="#ffd994"/><use href="#spark" x="136" y="31"/>
+  </symbol>
+  <symbol id="pizza" viewBox="0 0 48 48" stroke="#573c43" stroke-width="2" stroke-linejoin="round">
+    <path d="M22 23 39 15A19 19 0 1 0 40 29Z" fill="#ffbf64"/>
+    <path d="M22 23 36 17A16 16 0 1 0 37 28Z" fill="#ffe185" stroke="none"/>
+    <path d="m27 21 7-16q9 3 12 12Z" fill="#ffcf66"/>
+    <g fill="#e76955" stroke="none"><circle cx="13" cy="21" r="3"/><circle cx="22" cy="35" r="3"/><circle cx="35" cy="13" r="2.5"/></g>
+  </symbol>
+  <symbol id="cakes" viewBox="0 0 48 48" stroke="#553859" stroke-width="2" stroke-linejoin="round">
+    <path d="M3 19q13-9 26 0v15q-13 9-26 0Z" fill="#ffbc86"/><ellipse cx="16" cy="19" rx="13" ry="5.5" fill="#ef96ae"/>
+    <path d="M4 27q12 6 24 0" fill="none" stroke="#fff7d9" stroke-width="3"/>
+    <path d="m29 27 9-9 7 11v9l-16-2Z" fill="#ffc185"/><path d="m29 27 9-9 7 11Z" fill="#f3a5bb"/>
+    <circle cx="17" cy="13" r="4" fill="#d64e63"/><path d="m18 10 3-4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="melons" viewBox="0 0 48 48" stroke="#255953" stroke-width="2" stroke-linejoin="round">
+    <path d="M2 14h33a16.5 16.5 0 0 1-33 0Z" fill="#78ce91"/><path d="M5 14h27a13.5 13.5 0 0 1-27 0Z" fill="#fb8b8b" stroke="none"/>
+    <path d="m27 38 16-14q6 18-16 14Z" fill="#78ce91"/><path d="m28 37 13-12q3 13-13 12Z" fill="#fb8b8b" stroke="none"/>
+    <path d="m12 18 1 2m9-1-1 2m16 10-1 1" stroke-linecap="round"/>
+  </symbol>
+</svg>

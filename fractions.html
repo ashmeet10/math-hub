@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f6f5ee">
+  <meta name="theme-color" content="#ebf8ff">
   <title>Fraction Studio · MathHub</title>
-  <link rel="icon" href="aman.svg" type="image/svg+xml">
+  <link rel="icon" href="navi.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="hub.css">
 </head>
@@ -13,25 +13,29 @@
   <main class="studio fraction-room">
     <header class="masthead">
       <a class="brand" href="./" aria-label="MathHub home"><span class="logo" aria-hidden="true">÷</span> MathHub</a>
-      <span class="edition">Practice series <b>02</b></span>
+      <span class="edition">Trail 2 of 2</span>
     </header>
     <div class="intro">
-      <p class="eyebrow"><span class="rule"></span> Parts of a whole</p>
+      <p class="eyebrow">Fraction Cove</p>
       <h1>Fraction Studio</h1>
-      <p>Think in pieces. Then see how they fit.</p>
+      <p>Choose a game. Let’s see how the pieces fit!</p>
+      <svg class="trail-art" viewBox="0 0 400 112" aria-hidden="true"><use href="park-art.svg#cove"/></svg>
     </div>
+    <fieldset id="skills" class="skills">
+      <legend>Pick a game</legend>
+      <div class="skill-grid">
+        <label><input type="radio" name="skill" value="add" checked><span><svg aria-hidden="true" viewBox="0 0 48 48"><use href="park-art.svg#pizza"/></svg><strong>Pizza party</strong><small>Add fractions</small></span></label>
+        <label><input type="radio" name="skill" value="subtract"><span><svg aria-hidden="true" viewBox="0 0 48 48"><use href="park-art.svg#pizza"/></svg><strong>Take a slice</strong><small>Subtract fractions</small></span></label>
+        <label><input type="radio" name="skill" value="add-mixed"><span><svg aria-hidden="true" viewBox="0 0 48 48"><use href="park-art.svg#cakes"/></svg><strong>Cake stack</strong><small>Add mixed numbers</small></span></label>
+        <label><input type="radio" name="skill" value="subtract-mixed"><span><svg aria-hidden="true" viewBox="0 0 48 48"><use href="park-art.svg#cakes"/></svg><strong>Snack break</strong><small>Subtract mixed numbers</small></span></label>
+        <label><input type="radio" name="skill" value="bigger"><span><svg aria-hidden="true" viewBox="0 0 48 48"><use href="park-art.svg#melons"/></svg><strong>Biggest bite</strong><small>Find the bigger fraction</small></span></label>
+        <label><input type="radio" name="skill" value="smaller"><span><svg aria-hidden="true" viewBox="0 0 48 48"><use href="park-art.svg#melons"/></svg><strong>Smallest bite</strong><small>Find the smaller fraction</small></span></label>
+      </div>
+    </fieldset>
     <div class="workspace">
       <section class="sheet" aria-label="Fraction practice">
         <div class="board">
-          <label for="mode" class="sheet-label">Practice skill</label>
-          <select id="mode">
-            <option value="add">Add simple fractions</option>
-            <option value="subtract">Subtract simple fractions</option>
-            <option value="add-mixed">Add mixed numbers</option>
-            <option value="subtract-mixed">Subtract mixed numbers</option>
-            <option value="bigger">Find the bigger fraction</option>
-            <option value="smaller">Find the smaller fraction</option>
-          </select>
+          <p class="sheet-label" id="game-name"></p>
           <h2 class="question" id="question" tabindex="-1" aria-live="polite"></h2>
         </div>
         <div class="paper">
@@ -48,10 +52,17 @@
           <div class="choices" id="choices" hidden>
             <button type="button" id="left-choice"></button><button type="button" id="right-choice"></button>
           </div>
+          <div class="clue-box" id="clue-box">
+            <button type="button" class="ask-navi" id="ask-navi" aria-controls="navi-clue" aria-expanded="false">
+              <svg viewBox="0 0 200 200" aria-hidden="true"><use href="navi.svg#portrait"/><use class="navi-hand" href="navi.svg#hand"/></svg>
+              Ask Navi for a clue
+            </button>
+            <p class="clue" id="navi-clue" role="status" hidden></p>
+          </div>
           <section id="fraction-review" aria-labelledby="outcome" hidden>
             <div class="buddy">
-              <img src="aman.svg" alt="" width="68" height="68">
-              <div><p class="eyebrow">Aman’s sketchbook</p><h2 id="outcome" tabindex="-1"></h2></div>
+              <img src="navi.svg" alt="" width="68" height="68">
+              <div><p class="eyebrow">Navi’s sketchbook</p><h2 id="outcome" tabindex="-1"></h2></div>
             </div>
             <p id="explanation"></p>
             <button type="button" class="cut-toggle" id="cuts" aria-controls="models" aria-pressed="false" hidden>Show original cuts</button>

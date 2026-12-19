@@ -1,14 +1,15 @@
 # MathHub
 
-A touch-friendly maths practice room. Aman, a young Sikh guide, previews the lessons on hover, focus or tap. Both activities generate questions in the browser without a question bank or saved student data.
+A touch-friendly maths playground. High-five Navi, a young Sikh guide, for a finger-counting riddle. Explore Bracket Mountain and Fraction Cove on the illustrated map; tap, hover or focus a trail for a preview. Both activities generate questions in the browser without a question bank or saved student data.
 
 **Live:** https://ashmeet10.github.io/bodmas-practice/
 
 ## Fraction Studio
 
-Choose addition or subtraction with simple fractions or mixed numbers, or practise finding the bigger or smaller fraction. Equivalent answers (including improper fractions) count as correct. After each answer, Aman draws equal-width whole strips. Switch between original and common cuts when denominators differ; dotted pieces show additions and crossed-out pieces show subtractions. The student controls when to move on.
+Pick one of six game tiles: addition or subtraction with simple fractions or mixed numbers, or finding the bigger or smaller fraction. Use touch or the arrow keys to choose. Ask Navi for a clue about the current puzzle without submitting an answer. Equivalent answers (including improper fractions) count as correct. After each answer, Navi draws equal-width whole strips. Switch between original and common cuts when denominators differ; dotted pieces show additions and crossed-out pieces show subtractions. The student controls when to move on.
 
 ## BODMAS Practice
+- **Ask Navi** – tap the guide for the first operation to try, without revealing the answer. Reduced-motion mode keeps clues and high fives available without movement.
 - **No question bank** – every question is built procedurally as a random expression tree (3–5 small whole numbers, `+ − × ÷`, brackets where needed, occasional squares).
 - **Not too hard** – answers and every intermediate step are whole numbers between 0 and 999, final answers ≤ 200, divisions are always exact.
 - **Recent questions** – a bounded in-memory set avoids repeating the last 2,000 questions.

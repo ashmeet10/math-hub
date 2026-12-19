@@ -1,3 +1,5 @@
+import { setupClue } from './navi.js';
+
 (() => {
   'use strict';
 
@@ -149,6 +151,11 @@
   let current = null;
   let timer = 0;
   let locked = false;
+  const resetClue = setupClue(() => {
+    const { node, depth } = nextOperation(current.tree);
+    const part = node.sq ? `${node.v}²` : `${node.l.v} ${node.op} ${node.r.v}`;
+    return `${depth ? 'Peek inside the brackets. ' : ''}Try ${part} first. What does that little bit make?`;
+  });
 
   // Fixed pool of confetti pieces, reused on every celebration.
   const COLORS = ['#fbb871', '#ff99a7', '#86ddd1', '#c4b8ff', '#fff1ab'];
@@ -195,6 +202,7 @@
     clearTimeout(timer);
     timer = 0;
     current = generate();
+    resetClue();
     card.classList.remove('correct', 'wrong');
     delete confettiEl.dataset.style;
     qEl.textContent = current.text + ' = ?';

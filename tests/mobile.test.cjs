@@ -12,10 +12,19 @@ before(async () => {
 });
 after(async () => { await browser?.close(); });
 
-test('Aman previews lessons with a mouse, keyboard or touch; both lessons link home', async t => {
+test('Navi high-fives and previews lessons with a mouse, keyboard or touch; both lessons link home', async t => {
   const page = await browser.newPage();
   t.after(() => page.context().close());
   await page.goto(hub);
+  const highFive = page.getByRole('button', { name: 'Give Navi a high five' });
+  await highFive.focus();
+  await page.keyboard.press('Enter');
+  assert.match(await page.locator('#greeting').innerText(), /how many pairs/);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.locator('#high-five .navi-hand').evaluate(el => Promise.all(el.getAnimations().map(anim => anim.finished)));
+  await page.keyboard.press('Space');
+  assert.match(await page.locator('#greeting').innerText(), /Two pairs/);
+  assert.equal(await page.locator('#high-five .navi-hand').evaluate(el => el.getAnimations().length), 0);
   const previews = page.locator('.preview');
   await page.getByRole('link', { name: 'Open BODMAS' }).hover();
   assert.ok(await page.locator('#bodmas-peek').isVisible());
@@ -82,7 +91,11 @@ test('Fraction Studio grades all six skills and draws the student’s review at 
     return [Number(whole) * d + n, d];
   };
   for (const mode of ['add', 'subtract', 'add-mixed', 'subtract-mixed', 'bigger', 'smaller']) {
-    await page.selectOption('#mode', mode);
+    const tile = page.locator(`input[name="skill"][value="${mode}"]`);
+    await tile.tap();
+    assert.ok(await tile.isChecked());
+    const box = await tile.boundingBox();
+    assert.ok(box.width >= 44 && box.height >= 44);
     const comparison = mode === 'bigger' || mode === 'smaller';
     for (const correct of [false, true]) {
       const question = await page.locator('#question').getAttribute('aria-label');
@@ -123,6 +136,34 @@ test('Fraction Studio grades all six skills and draws the student’s review at 
       assert.equal(await rows.count(), 0);
     }
   }
+});
+
+test('Clues follow the current puzzle without grading it; changing a game clears the old clue', async t => {
+  const page = await browser.newPage();
+  t.after(() => page.context().close());
+  await page.goto(url);
+  const ask = page.getByRole('button', { name: 'Ask Navi for a clue' }), bubble = page.locator('#navi-clue');
+  await ask.click();
+  const firstMove = /Try (.+?) first/.exec(await bubble.innerText())[1];
+  assert.ok((await page.locator('#question').innerText()).includes(firstMove));
+  assert.ok(await page.locator('#answer').isEnabled());
+  assert.equal(await page.locator('#correct').innerText(), '0');
+  await ask.click();
+  assert.equal(await bubble.isVisible(), false);
+  await page.goto(new URL('fractions.html', hub).href);
+  await ask.click();
+  assert.match(await bubble.innerText(), /Join the filled pieces/);
+  await page.locator('input[value="add"]').focus();
+  await page.keyboard.press('ArrowRight');
+  assert.ok(await page.locator('input[value="subtract"]').isChecked());
+  assert.equal(await bubble.isVisible(), false);
+  await ask.click();
+  assert.match(await bubble.innerText(), /Cross out the second amount/);
+  await page.fill('#value', '9999');
+  await page.locator('#fraction-form button').click();
+  assert.equal(await ask.isVisible(), false);
+  await page.locator('#another').click();
+  assert.equal(await ask.getAttribute('aria-expanded'), 'false');
 });
 
 // Independent arithmetic oracle for the displayed expression, not its generating tree.
