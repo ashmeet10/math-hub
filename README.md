@@ -1,10 +1,14 @@
-# BODMAS Practice
+# MathHub
 
-Endless, randomly generated BODMAS (order of operations) questions for students.
+A touch-friendly maths practice room. Aman, a young Sikh guide, previews the lessons on hover, focus or tap. Both activities generate questions in the browser without a question bank or saved student data.
 
 **Live:** https://ashmeet10.github.io/bodmas-practice/
 
-## Features
+## Fraction Studio
+
+Choose addition or subtraction with simple fractions or mixed numbers, or practise finding the bigger or smaller fraction. Equivalent answers (including improper fractions) count as correct. After each answer, Aman draws equal-width whole strips. Switch between original and common cuts when denominators differ; dotted pieces show additions and crossed-out pieces show subtractions. The student controls when to move on.
+
+## BODMAS Practice
 - **No question bank** – every question is built procedurally as a random expression tree (3–5 small whole numbers, `+ − × ÷`, brackets where needed, occasional squares).
 - **Not too hard** – answers and every intermediate step are whole numbers between 0 and 999, final answers ≤ 200, divisions are always exact.
 - **Recent questions** – a bounded in-memory set avoids repeating the last 2,000 questions.
@@ -31,6 +35,6 @@ npm test
 ENGINE=webkit npm test
 ```
 
-The touch tests exercise iPad portrait and landscape, iPhone, and a 320-pixel layout. They advance the clock one minute during a wrong-answer review, check the worked arithmetic, and exercise every celebration and reduced motion.
+The tests cover hub navigation and previews, fraction generation and equivalent answers, diagram sizes and wrong-answer review, as well as BODMAS practice in iPad portrait and landscape, iPhone, and a 320-pixel layout.
 
 The Chromium memory test drives 6,000 mixed submissions per device profile using accelerated feedback timers. After 3,000 warm-up rounds, it samples the garbage-collected JS heap, DOM nodes and event listeners every 1,000 rounds. It flags growth of 1 MiB or more above the warm heap, more than five additional nodes, or more than two additional listeners. These are browser-emulation measurements, not physical iOS memory readings.

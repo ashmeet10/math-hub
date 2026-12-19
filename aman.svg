@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <title>Aman, a smiling Sikh kid wearing a blue patka and waving hello</title>
+  <circle cx="100" cy="100" r="95" fill="#ffdda5"/>
+  <path d="M24 111h13m-7-7v14m120-79h9m-4-4v8" stroke="#fff9e6" stroke-width="4" stroke-linecap="round"/>
+  <path d="M32 166q18-37 52-31h31q17 0 32 13l16-18 17 10-19 31q-6 10-19 5l-8-4 3 16q-49 18-88-8l1-10-9 7z" fill="#14877b"/>
+  <path d="m67 160-5 24m53-24 5 31" stroke="#126d67" stroke-width="3"/>
+  <path d="M83 124v13q11 17 27 0v-13" fill="#ae633c"/>
+  <path d="m80 135 14 12-9 7-11-15m39-4-17 12 9 7 12-15" fill="#fff4cc"/>
+  <path d="M52 87q-13-4-11 9 2 11 14 11m78-21q13-4 12 8-1 12-13 12" fill="#cb885a"/>
+  <path d="M49 73q0-34 45-36 45-1 45 38l-4 29q-4 28-38 33-34-1-42-27z" fill="#db9968"/>
+  <path d="M57 87q8-7 18-3m31-1q10-4 19 2" stroke="#422b31" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="70" cy="95" rx="3.3" ry="4.3" fill="#302430"/>
+  <ellipse cx="115" cy="94" rx="3.3" ry="4.3" fill="#302430"/>
+  <path d="m92 95-3 9 5 1" stroke="#b87752" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M78 112q15 5 30-2-2 12-14 13-11 0-16-11Z" fill="#6d393a"/>
+  <path d="M82 113q10 3 22-1-7 7-17 5z" fill="#fff7df"/>
+  <ellipse cx="61" cy="106" rx="6" ry="3" fill="#d48662"/>
+  <ellipse cx="124" cy="104" rx="6" ry="3" fill="#d48662"/>
+  <path d="M49 86q-9-18-1-38 6-14 24-19-2-16 17-17 17-2 22 15 36 4 33 47l-7 13-8-13q-19-7-32-14-17 14-40 16z" fill="#244c91"/>
+  <path d="M49 67q41-6 68-34m-16 24q23 10 39 12M76 28q13-8 29-3" stroke="#4978b8" stroke-width="4" stroke-linecap="round"/>
+  <path d="m158 133-3-7-6-8q-2-5 2-6 2-1 6 4l1-15q1-5 5-2l1 12 4-16q2-4 5 0l-2 17 6-13q3-4 5 0l-5 17 5-7q3-3 5 0l-5 13q-2 8-10 15l-1 4z" fill="#db9968"/>
+  <path d="m157 132 16 6" stroke="#e4e6df" stroke-width="4" stroke-linecap="round"/>
+  <path d="m163 84 1-7m11 10 5-7" stroke="#9e6124" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

@@ -22,6 +22,8 @@ h1, h2, h3, p, ol, dl, dd { margin: 0; }
 .masthead, .brand, .edition, .eyebrow, .sheet-label { display: flex; align-items: center; }
 .masthead { justify-content: space-between; padding-bottom: .85rem; border-bottom: 1px solid #bec9bf; }
 .brand { gap: .6rem; font-weight: 750; }
+a.brand { min-height: 3rem; color: inherit; text-decoration: none; }
+a:focus-visible, select:focus-visible { outline: 3px solid #4673c2; outline-offset: 3px; }
 .logo {
   display: grid; place-items: center; width: 2rem; height: 2rem;
   border-radius: .55rem; background: var(--teal); color: white; font: bold 1.8rem/1 Georgia, serif;

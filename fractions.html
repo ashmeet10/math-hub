@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5ee">
+  <title>Fraction Studio · MathHub</title>
+  <link rel="icon" href="aman.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="hub.css">
+</head>
+<body>
+  <main class="studio fraction-room">
+    <header class="masthead">
+      <a class="brand" href="./" aria-label="MathHub home"><span class="logo" aria-hidden="true">÷</span> MathHub</a>
+      <span class="edition">Practice series <b>02</b></span>
+    </header>
+    <div class="intro">
+      <p class="eyebrow"><span class="rule"></span> Parts of a whole</p>
+      <h1>Fraction Studio</h1>
+      <p>Think in pieces. Then see how they fit.</p>
+    </div>
+    <div class="workspace">
+      <section class="sheet" aria-label="Fraction practice">
+        <div class="board">
+          <label for="mode" class="sheet-label">Practice skill</label>
+          <select id="mode">
+            <option value="add">Add simple fractions</option>
+            <option value="subtract">Subtract simple fractions</option>
+            <option value="add-mixed">Add mixed numbers</option>
+            <option value="subtract-mixed">Subtract mixed numbers</option>
+            <option value="bigger">Find the bigger fraction</option>
+            <option value="smaller">Find the smaller fraction</option>
+          </select>
+          <h2 class="question" id="question" tabindex="-1" aria-live="polite"></h2>
+        </div>
+        <div class="paper">
+          <form id="fraction-form" autocomplete="off">
+            <label for="value">Your answer</label>
+            <p class="subtitle" id="format-hint">Try a fraction (3/4), a mixed number (1 1/2), or a whole number.</p>
+            <div class="controls">
+              <input id="value" aria-describedby="format-hint error" type="text" maxlength="24" required
+                     enterkeyhint="done" autocapitalize="off" spellcheck="false">
+              <button>Check answer</button>
+            </div>
+            <p id="error" class="feedback" role="status"></p>
+          </form>
+          <div class="choices" id="choices" hidden>
+            <button type="button" id="left-choice"></button><button type="button" id="right-choice"></button>
+          </div>
+          <section id="fraction-review" aria-labelledby="outcome" hidden>
+            <div class="buddy">
+              <img src="aman.svg" alt="" width="68" height="68">
+              <div><p class="eyebrow">Aman’s sketchbook</p><h2 id="outcome" tabindex="-1"></h2></div>
+            </div>
+            <p id="explanation"></p>
+            <button type="button" class="cut-toggle" id="cuts" aria-controls="models" aria-pressed="false" hidden>Show original cuts</button>
+            <div class="models" id="models"></div>
+            <p class="conclusion" id="conclusion"></p>
+            <button type="button" id="another">Next question →</button>
+          </section>
+        </div>
+      </section>
+      <aside class="guide strip-guide">
+        <h2>Reading a strip</h2>
+        <div class="sample-strip" aria-hidden="true"></div>
+        <p>One outline is <b>one whole</b>. Here, 3 of 4 equal pieces are filled: <b>3/4</b>.</p>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="fractions.js"></script>
+</body>
+</html>

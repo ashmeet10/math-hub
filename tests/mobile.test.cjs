@@ -3,13 +3,127 @@ const assert = require('node:assert/strict');
 const { chromium, webkit, devices } = require('playwright');
 
 const engine = process.env.ENGINE || 'chromium';
-const url = process.env.PRACTICE_URL || 'http://127.0.0.1:8000/';
+const hub = process.env.PRACTICE_URL || 'http://127.0.0.1:8000/';
+const url = new URL('bodmas.html', hub).href;
 let browser;
 before(async () => {
   browser = engine === 'webkit' ? await webkit.launch({ executablePath: process.env.WEBKIT_PATH }) :
     await chromium.launch({ executablePath: process.env.CHROME_PATH });
 });
 after(async () => { await browser?.close(); });
+
+test('Aman previews lessons with a mouse, keyboard or touch; both lessons link home', async t => {
+  const page = await browser.newPage();
+  t.after(() => page.context().close());
+  await page.goto(hub);
+  const previews = page.locator('.preview');
+  await page.getByRole('link', { name: 'Open BODMAS' }).hover();
+  assert.ok(await page.locator('#bodmas-peek').isVisible());
+  await previews.nth(1).focus();
+  assert.ok(await page.locator('#fraction-peek').isVisible());
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#fraction-peek').isVisible(), false);
+  const tablet = await browser.newPage(devices['iPad Mini']);
+  t.after(() => tablet.context().close());
+  await tablet.goto(hub);
+  for (const [i, title] of ['BODMAS Practice', 'Fraction Studio'].entries()) {
+    await tablet.locator('.preview').nth(i).tap();
+    assert.ok(await tablet.locator('.peek').nth(i).isVisible());
+    await tablet.locator('.lesson-link').nth(i).tap();
+    await tablet.waitForURL(new URL(i ? 'fractions.html' : 'bodmas.html', hub).href);
+    assert.equal(await tablet.locator('h1').innerText(), title);
+    await tablet.getByRole('link', { name: 'MathHub home' }).tap();
+    await tablet.locator('.welcome').waitFor();
+  }
+});
+
+test('Fraction generators and equivalent answers agree with integer arithmetic', async t => {
+  const page = await browser.newPage();
+  t.after(() => page.context().close());
+  await page.goto(hub);
+  await page.evaluate(async () => {
+    const { compare, parseAnswer, createPractice, format } = await import('./fraction-math.js');
+    const next = createPractice();
+    for (const mode of ['add', 'subtract', 'add-mixed', 'subtract-mixed', 'bigger', 'smaller']) {
+      const recent = [];
+      for (let i = 0; i < 500; i++) {
+        const { a, b, d, left, right, answer } = next(mode);
+        const key = `${format(a)}:${format(b)}`;
+        if (recent.includes(key)) throw Error('Repeated ' + key);
+        recent.push(key);
+        if (recent.length > 8) recent.shift();
+        if ((a.n >= a.d) !== mode.endsWith('mixed') || (b.n >= b.d) !== mode.endsWith('mixed')) throw Error('Wrong operand type');
+        if (d > 12 || !Number.isInteger(left) || !Number.isInteger(right) ||
+            left * a.d !== a.n * d || right * b.d !== b.n * d) throw Error('Invalid common pieces');
+        const expected = mode === 'bigger' ? Math.max(left, right) : mode === 'smaller' ? Math.min(left, right) :
+          mode.startsWith('add') ? left + right : left - right;
+        if (expected < 0 || answer.n * d !== expected * answer.d ||
+            compare(parseAnswer(format(answer)), answer)) throw Error('Wrong answer: ' + key);
+      }
+    }
+    for (const invalid of ['1/0', '1 /', '1 3/2', '1.2', 'hello', '']) {
+      if (parseAnswer(invalid) !== null) throw Error('Accepted ' + invalid);
+    }
+    for (const valid of ['1 1/2', '6/4', ' 3 / 2 ']) {
+      if (compare(parseAnswer(valid), { n: 3, d: 2 })) throw Error('Rejected ' + valid);
+    }
+  });
+});
+
+test('Fraction Studio grades all six skills and draws the student’s review at phone width', async t => {
+  const page = await browser.newPage(devices['iPhone 13']);
+  t.after(() => page.context().close());
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.clock.install();
+  await page.goto(new URL('fractions.html', hub).href);
+  const count = text => {
+    const [whole, part] = text.split(' ').length === 2 ? text.split(' ') : ['0', text];
+    const [n, d] = part.split('/').map(Number);
+    return [Number(whole) * d + n, d];
+  };
+  for (const mode of ['add', 'subtract', 'add-mixed', 'subtract-mixed', 'bigger', 'smaller']) {
+    await page.selectOption('#mode', mode);
+    const comparison = mode === 'bigger' || mode === 'smaller';
+    for (const correct of [false, true]) {
+      const question = await page.locator('#question').getAttribute('aria-label');
+      const [a, b] = question.match(/(?:\d+ )?\d+\/\d+/g).map(count);
+      if (comparison) {
+        const leftBigger = a[0] * b[1] > b[0] * a[1];
+        const leftCorrect = leftBigger === (mode === 'bigger');
+        await page.locator(leftCorrect === correct ? '#left-choice' : '#right-choice').tap();
+      } else {
+        const sign = mode.startsWith('add') ? 1 : -1;
+        const n = a[0] * b[1] + sign * b[0] * a[1];
+        await page.fill('#value', correct ? `${2 * n}/${2 * a[1] * b[1]}` : '0');
+        await page.locator('#fraction-form button').tap();
+      }
+      assert.equal(await page.locator('#outcome').innerText(), correct ? 'You’ve got it!' : 'Let’s look at the pieces.');
+      const rows = page.locator('#models figure');
+      for (const [i, [n, d]] of [a, b].entries()) {
+        const scale = await rows.nth(i).locator('.whole').first().locator('i').count();
+        assert.equal(await rows.nth(i).locator('.filled').count(), n * scale / d);
+      }
+      if (!comparison) {
+        const d = await rows.nth(2).locator('.whole').first().locator('i').count();
+        const addition = mode.startsWith('add');
+        assert.equal(await rows.nth(2).locator(addition ? '.extra' : '.removed').count(), b[0] * d / b[1]);
+        assert.equal(await rows.nth(2).locator('.filled').count(), a[0] * d / a[1] - (addition ? 0 : b[0] * d / b[1]));
+      }
+      if (await page.locator('#cuts').isVisible()) {
+        await page.locator('#cuts').tap();
+        for (const [i, [n, d]] of [a, b].entries()) {
+          assert.equal(await rows.nth(i).locator('.whole').first().locator('i').count(), d);
+          assert.equal(await rows.nth(i).locator('.filled').count(), n);
+        }
+      }
+      await page.clock.fastForward(60000);
+      assert.equal(await page.locator('#question').getAttribute('aria-label'), question);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await page.locator('#another').tap();
+      assert.equal(await rows.count(), 0);
+    }
+  }
+});
 
 // Independent arithmetic oracle for the displayed expression, not its generating tree.
 function solve(expression) {
