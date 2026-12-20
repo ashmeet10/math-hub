@@ -25,6 +25,11 @@ test('Navi high-fives and previews lessons with a mouse, keyboard or touch; both
   await page.keyboard.press('Space');
   assert.match(await page.locator('#greeting').innerText(), /Two pairs/);
   assert.equal(await page.locator('#high-five .navi-hand').evaluate(el => el.getAnimations().length), 0);
+  const joke = page.getByRole('button', { name: 'Ask Navi for a joke' });
+  await joke.click();
+  const setup = await page.locator('#punchline').innerText();
+  await page.getByRole('button', { name: 'Tell me the punchline!' }).click();
+  assert.notEqual(await page.locator('#punchline').innerText(), setup);
   const previews = page.locator('.preview');
   await page.getByRole('link', { name: 'Open BODMAS' }).hover();
   assert.ok(await page.locator('#bodmas-peek').isVisible());
@@ -51,7 +56,7 @@ test('Fraction generators and equivalent answers agree with integer arithmetic',
   t.after(() => page.context().close());
   await page.goto(hub);
   await page.evaluate(async () => {
-    const { compare, parseAnswer, createPractice, format } = await import('./fraction-math.js');
+    const { createPractice, format } = await import('./fraction-math.js');
     const next = createPractice();
     for (const mode of ['add', 'subtract', 'add-mixed', 'subtract-mixed', 'bigger', 'smaller']) {
       const recent = [];
@@ -66,15 +71,8 @@ test('Fraction generators and equivalent answers agree with integer arithmetic',
             left * a.d !== a.n * d || right * b.d !== b.n * d) throw Error('Invalid common pieces');
         const expected = mode === 'bigger' ? Math.max(left, right) : mode === 'smaller' ? Math.min(left, right) :
           mode.startsWith('add') ? left + right : left - right;
-        if (expected < 0 || answer.n * d !== expected * answer.d ||
-            compare(parseAnswer(format(answer)), answer)) throw Error('Wrong answer: ' + key);
+        if (expected < 0 || answer.n * d !== expected * answer.d) throw Error('Wrong answer: ' + key);
       }
-    }
-    for (const invalid of ['1/0', '1 /', '1 3/2', '1.2', 'hello', '']) {
-      if (parseAnswer(invalid) !== null) throw Error('Accepted ' + invalid);
-    }
-    for (const valid of ['1 1/2', '6/4', ' 3 / 2 ']) {
-      if (compare(parseAnswer(valid), { n: 3, d: 2 })) throw Error('Rejected ' + valid);
     }
   });
 });
@@ -107,10 +105,18 @@ test('Fraction Studio grades all six skills and draws the student’s review at 
       } else {
         const sign = mode.startsWith('add') ? 1 : -1;
         const n = a[0] * b[1] + sign * b[0] * a[1];
-        await page.fill('#value', correct ? `${2 * n}/${2 * a[1] * b[1]}` : '0');
+        if (correct) {
+          await page.fill('#top', String(2 * n));
+          await page.fill('#bottom', String(2 * a[1] * b[1]));
+        } else await page.fill('#wholes', '0');
         await page.locator('#fraction-form button').tap();
       }
-      assert.equal(await page.locator('#outcome').innerText(), correct ? 'You’ve got it!' : 'Let’s look at the pieces.');
+      assert.match(await page.locator('#outcome').innerText(), correct ? /^Correct!/ : /^Not correct yet/);
+      if (correct) {
+        assert.ok(await page.locator('.win-sticker').isVisible());
+        assert.notEqual(await page.locator('#confetti i').first().evaluate(el => getComputedStyle(el).animationName), 'none');
+        if (!comparison) assert.match(await page.locator('#form-tip').innerText(), /Divide the top and bottom/);
+      }
       const rows = page.locator('#models figure');
       for (const [i, [n, d]] of [a, b].entries()) {
         const scale = await rows.nth(i).locator('.whole').first().locator('i').count();
@@ -138,6 +144,49 @@ test('Fraction Studio grades all six skills and draws the student’s review at 
   }
 });
 
+test('Mixed-number builder keeps incomplete entries editable and coaches equivalent forms', async t => {
+  const page = await browser.newPage({ ...devices['iPad Mini'], reducedMotion: 'reduce' });
+  t.after(() => page.context().close());
+  await page.addInitScript(() => { Math.random = () => 0.1; });
+  await page.goto(new URL('fractions.html', hub).href);
+  const mixed = page.locator('input[value="add-mixed"]');
+  await mixed.tap();
+  assert.equal(await page.locator('#question').getAttribute('aria-label'), '1 1/6 + 1 1/2 = ?');
+  const submit = page.getByRole('button', { name: 'Check answer' });
+  await page.fill('#wholes', '2');
+  await page.fill('#top', '4');
+  await submit.tap();
+  assert.ok(await page.locator('#bottom').evaluate(el => el === document.activeElement));
+  await page.fill('#bottom', '0');
+  await submit.tap();
+  assert.equal(await page.locator('#fraction-review').isVisible(), false);
+  assert.equal(await page.inputValue('#top'), '4');
+  await page.fill('#bottom', '6');
+  await submit.tap();
+  assert.match(await page.locator('#outcome').innerText(), /^Correct!/);
+  assert.match(await page.locator('#form-tip').innerText(), /2 4\/6 = 2 2\/3/);
+  assert.equal(await page.locator('.win-sticker').evaluate(el => getComputedStyle(el).animationName), 'none');
+  assert.equal(await page.locator('#confetti').isVisible(), false);
+  await page.locator('#another').tap();
+  assert.deepEqual(await page.locator('.part-grid input').evaluateAll(inputs => inputs.map(i => i.value)), ['', '', '']);
+
+  const results = await page.evaluate(async () => {
+    const { readParts } = await import('./fraction-math.js');
+    return [
+      readParts('', '8', '3'), readParts('2', '', ''), readParts('0', '', ''),
+      readParts('', '', ''), readParts('', '', '4'), readParts('', '3/4', '4'),
+      readParts('1', '1', '2')
+    ];
+  });
+  assert.deepEqual(results[0].value, { n: 8, d: 3 });
+  assert.match(results[0].tip, /Mixed number: 2 2\/3/);
+  assert.deepEqual(results[1].value, { n: 2, d: 1 });
+  assert.deepEqual(results[2].value, { n: 0, d: 1 });
+  assert.ok(results.slice(3, 6).every(r => r.error));
+  assert.deepEqual(results[6].value, { n: 3, d: 2 });
+  assert.match(results[6].tip, /simplest form/);
+});
+
 test('Clues follow the current puzzle without grading it; changing a game clears the old clue', async t => {
   const page = await browser.newPage();
   t.after(() => page.context().close());
@@ -159,7 +208,7 @@ test('Clues follow the current puzzle without grading it; changing a game clears
   assert.equal(await bubble.isVisible(), false);
   await ask.click();
   assert.match(await bubble.innerText(), /Cross out the second amount/);
-  await page.fill('#value', '9999');
+  await page.fill('#wholes', '9999');
   await page.locator('#fraction-form button').click();
   assert.equal(await ask.isVisible(), false);
   await page.locator('#another').click();
@@ -168,7 +217,10 @@ test('Clues follow the current puzzle without grading it; changing a game clears
 
 // Independent arithmetic oracle for the displayed expression, not its generating tree.
 function solve(expression) {
-  let text = expression.split(' =')[0].replace(/(\d+)²/g, (_, n) => n * n);
+  let text = expression.split(' =')[0].replace(/(\d+)²/g, (_, n) => n * n)
+    .replace(/(\d+)³/g, (_, n) => n ** 3)
+    .replace(/√(\d+)/g, (_, n) => Math.sqrt(n))
+    .replace(/∛(\d+)/g, (_, n) => Math.cbrt(n));
   while (text.includes('(')) {
     text = text.replace(/\(([^()]+)\)/g, (_, inner) => solve(inner));
   }
@@ -186,6 +238,40 @@ function solve(expression) {
   }
   return sum + term;
 }
+
+test('Generated powers and exact roots agree with the displayed workings', async t => {
+  const page = await browser.newPage();
+  t.after(() => page.context().close());
+  await page.addInitScript(() => {
+    let seed = 41;
+    Math.random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+  });
+  await page.addInitScript({ content: `window.testAnswer = ${solve};` });
+  await page.goto(url);
+  await page.waitForFunction(() => document.getElementById('question').textContent !== '');
+  const seen = await page.evaluate(() => {
+    const found = new Set();
+    for (let i = 0; i < 250; i++) {
+      const read = id => document.getElementById(id);
+      const text = read('question').textContent, expected = window.testAnswer(text);
+      read('answer').value = '99999';
+      read('form').requestSubmit();
+      if (!Number.isInteger(expected) || expected < 0 || expected > 200 ||
+          Number(read('result').textContent) !== expected) throw Error(`Bad grade: ${text}`);
+      const steps = [...document.querySelectorAll('#steps strong')].map(e => e.textContent);
+      for (const step of steps) {
+        if (window.testAnswer(step) !== Number(step.split(' = ')[1])) throw Error(`Bad step: ${step}`);
+      }
+      for (const symbol of text.match(/[²³√∛]/g) || []) {
+        if (!steps.some(s => s.includes(symbol))) throw Error(`No worked order for ${text}`);
+        found.add(symbol);
+      }
+      read('next').click();
+    }
+    return [...found];
+  });
+  assert.deepEqual(new Set(seen), new Set(['²', '³', '√', '∛']));
+});
 
 for (const [device, narrow] of [['iPad Mini'], ['iPad Mini landscape'], ['iPhone 13'], ['iPhone 13', 320]]) {
   test(`Review, feedback and touch layout: ${device}${narrow ? ' narrow' : ''}`, async (t) => {
@@ -209,6 +295,7 @@ for (const [device, narrow] of [['iPad Mini'], ['iPad Mini landscape'], ['iPhone
     const answer = solve(first);
     assert.equal(await page.locator('#result').innerText(), String(answer));
     assert.equal(await page.locator('#attempt').innerText(), '99999');
+    assert.match(await page.locator('#review-title').innerText(), /^Not correct yet/);
     const workings = await page.locator('#steps strong').allTextContents();
     assert.ok(workings.length >= 2);
     for (const equation of workings) assert.equal(solve(equation), Number(equation.split(' = ')[1]));
@@ -228,6 +315,7 @@ for (const [device, narrow] of [['iPad Mini'], ['iPad Mini landscape'], ['iPhone
       const text = await question.innerText();
       await input.fill(String(solve(text)));
       await page.locator('#submit').tap();
+      assert.match(await page.locator('#feedback').innerText(), /^Correct!/);
       const motion = await page.locator('#confetti i').first().evaluate(el => getComputedStyle(el).animationName);
       assert.notEqual(motion, 'none');
       motions.push(motion);
@@ -258,6 +346,8 @@ for (const device of ['iPad Mini', 'iPhone 13']) {
     await page.goto(url);
     const cdp = await page.context().newCDPSession(page);
     async function sample() {
+      // Sample the empty, painted question view, not a just-detached review still awaiting paint.
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       await cdp.send('HeapProfiler.collectGarbage');
       const { usedSize } = await cdp.send('Runtime.getHeapUsage');
       const { nodes, jsEventListeners } = await cdp.send('Memory.getDOMCounters');

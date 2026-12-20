@@ -44,10 +44,10 @@
               <p class="clue" id="navi-clue" role="status" hidden></p>
             </div>
           </form>
-          <p class="feedback" id="feedback" role="status"></p>
+          <div class="score-toast"><span class="win-sticker" aria-hidden="true">★</span><p class="feedback" id="feedback" role="status"></p></div>
           <section class="review" id="review" aria-labelledby="review-title" hidden>
             <p class="eyebrow"><img src="navi.svg" width="40" height="40" alt=""> Navi’s trail notes</p>
-            <h2 id="review-title" tabindex="-1">Let’s work it out.</h2>
+            <h2 id="review-title" tabindex="-1">Not correct yet. Let’s find the next step!</h2>
             <div class="comparison">
               <div><span>Your answer</span><strong id="attempt"></strong></div>
               <div><span>Correct answer</span><strong id="result"></strong></div>
@@ -63,11 +63,17 @@
           <h2>Order guide</h2>
           <ol>
             <li><b>( )</b><span>Brackets</span></li>
-            <li><b>x²</b><span>Orders <small>Powers and squares</small></span></li>
+            <li><b>x³</b><span>Orders <small>Squares, cubes and their roots</small></span></li>
             <li><b>÷ ×</b><span>Divide or multiply</span></li>
             <li><b>+ −</b><span>Add or subtract</span></li>
           </ol>
           <p>On the same level, work left to right.</p>
+          <details class="entry-example"><summary>Meet the symbols</summary>
+            <p>3² = 3 × 3 = 9. Undo it: √9 = 3.</p>
+            <p>2³ = 2 × 2 × 2 = 8. Undo it: ∛8 = 2.</p>
+          </details>
+          <button type="button" class="joke-button" id="joke" aria-controls="punchline">Ask Navi for a joke</button>
+          <p id="punchline" role="status"></p>
         </section>
         <section class="stats">
           <h2>This session</h2>

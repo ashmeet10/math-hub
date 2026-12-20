@@ -1,8 +1,12 @@
-import { compare, createPractice, format, parseAnswer } from './fraction-math.js';
-import { setupClue } from './navi.js';
+import { compare, createPractice, format, readParts } from './fraction-math.js';
+import { cheer, setupClue, setupJokes } from './navi.js';
+import { createCelebration } from './celebration.js';
 
 const byId = id => document.getElementById(id);
-const skills = byId('skills'), form = byId('fraction-form'), input = byId('value');
+const skills = byId('skills'), form = byId('fraction-form');
+const fields = [byId('wholes'), byId('top'), byId('bottom')];
+const celebration = createCelebration(byId('confetti'));
+setupJokes(byId('joke'), byId('punchline'));
 const review = byId('fraction-review'), choices = byId('choices');
 const generate = createPractice();
 let current, reviewedGuess;
@@ -40,8 +44,13 @@ function next(focus = false) {
   review.hidden = true;
   form.hidden = comparison;
   choices.hidden = !comparison;
-  byId('error').textContent = '';
-  input.value = '';
+  clearError();
+  form.reset();
+  review.classList.remove('win');
+  celebration.reset();
+  byId('format-hint').textContent = skill.value.endsWith('-mixed') ?
+    'Got whole strips and a piece left over? Put the wholes on the left and the fraction on the right.' :
+    'Use the top and bottom for a fraction. Add a whole number only if you need one.';
   const question = byId('question'), display = document.createElement('span');
   const prompt = comparison ?
     `Which is ${op}: ${format(a)} or ${format(b)}?` :
@@ -106,14 +115,16 @@ function draw(original) {
   }
 }
 
-function check(guess, submitted) {
+function check(guess, submitted, tip = '') {
   if (!review.hidden) return;
   const { a, b, op, comparison, d, left, right, answer } = current;
   const difference = compare(guess, answer);
   reviewedGuess = guess;
   form.hidden = choices.hidden = true;
   byId('clue-box').hidden = true;
-  byId('outcome').textContent = difference ? 'Let’s look at the pieces.' : 'You’ve got it!';
+  byId('outcome').textContent = difference ? 'Not correct yet. Let’s count together!' : cheer();
+  byId('form-tip').textContent = difference ? '' : tip;
+  byId('form-tip').hidden = difference !== 0 || !tip;
   const intro = difference ? (comparison ? `You chose ${submitted}. ` :
     `Your answer, ${submitted}, is ${difference > 0 ? 'too large' : 'too small'}. `) : '';
   byId('explanation').textContent = intro + `Let’s cut both numbers into pieces of size 1/${d}.`;
@@ -131,18 +142,28 @@ function check(guess, submitted) {
       (format(answer) === `${result}/${d}` ? ' is the answer.' : ` = ${format(answer)}.`);
   }
   review.hidden = false;
+  if (!difference) {
+    review.classList.add('win');
+    celebration.play();
+  }
   byId('outcome').focus();
 }
 
+function clearError() {
+  byId('error').textContent = '';
+  for (const field of fields) field.removeAttribute('aria-invalid');
+}
+form.addEventListener('input', clearError);
 form.addEventListener('submit', event => {
   event.preventDefault();
-  const guess = parseAnswer(input.value);
-  if (!guess) {
-    byId('error').textContent = 'Use a whole number, a fraction like 3/4, or a mixed number like 1 1/2. The bottom number cannot be zero.';
-    input.focus();
+  const entry = readParts(...fields.map(field => field.value.trim()));
+  if (entry.error) {
+    byId('error').textContent = entry.error;
+    byId(entry.field).setAttribute('aria-invalid', 'true');
+    byId(entry.field).focus();
     return;
   }
-  check(guess, input.value.trim());
+  check(entry.value, entry.text, entry.tip);
 });
 byId('left-choice').addEventListener('click', () => check(current.a, format(current.a)));
 byId('right-choice').addEventListener('click', () => check(current.b, format(current.b)));

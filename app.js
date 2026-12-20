@@ -1,4 +1,5 @@
-import { setupClue } from './navi.js';
+import { cheer, setupClue, setupJokes } from './navi.js';
+import { createCelebration } from './celebration.js';
 
 (() => {
   'use strict';
@@ -9,22 +10,29 @@ import { setupClue } from './navi.js';
   const MAX_VALUE = 12;          // largest plain number used
   const MAX_INTERMEDIATE = 999;  // keep arithmetic friendly
   const MAX_ANSWER = 200;
-  const SQUARE_CHANCE = 0.12;    // occasional "Orders" term, e.g. 3²
+  const ORDER_CHANCE = 0.16;
   const SEEN_LIMIT = 2000;       // bounded in-memory uniqueness window
-  const NEXT_DELAY_OK = 1300;
-  const PARTICLE_COUNT = 20;
+  const NEXT_DELAY_OK = 1850;
 
   const PREC = { '+': 1, '−': 1, '×': 2, '÷': 2 };
   const OPS = ['+', '−', '×', '÷'];
+  const ORDERS = [
+    { name: 'Square', degree: 2, suffix: '²' },
+    { name: 'Cube', degree: 3, suffix: '³' },
+    { name: 'Square root', degree: 2, root: '√' },
+    { name: 'Cube root', degree: 3, root: '∛' }
+  ];
 
   const rand = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
   const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
   // ---------- Expression trees ----------
-  // Leaf: { v, sq? }   Node: { op, l, r }
+  // Root leaves store the small integer factor, so every radicand is exact.
   function build(n) {
     if (n === 1) {
-      return Math.random() < SQUARE_CHANCE ? { v: rand(2, 5), sq: true } : { v: rand(1, MAX_VALUE) };
+      if (Math.random() >= ORDER_CHANCE) return { v: rand(1, MAX_VALUE) };
+      const order = pick(ORDERS);
+      return { v: rand(2, order.degree === 2 ? 6 : 4), order };
     }
     const k = rand(1, n - 1);
     return { op: pick(OPS), l: build(k), r: build(n - k) };
@@ -34,7 +42,7 @@ import { setupClue } from './navi.js';
 
   // Returns integer value, or NaN when the expression isn't "nice".
   function evaluate(t) {
-    if (isLeaf(t)) return t.sq ? t.v * t.v : t.v;
+    if (isLeaf(t)) return t.order && !t.order.root ? t.v ** t.order.degree : t.v;
     const a = evaluate(t.l);
     if (Number.isNaN(a)) return NaN;
     const b = evaluate(t.r);
@@ -54,7 +62,10 @@ import { setupClue } from './navi.js';
   // Show right-hand groups at equal precedence so the printed question
   // and its worked steps agree on left-to-right evaluation.
   function render(t, parentOp, isRight) {
-    if (isLeaf(t)) return t.sq ? t.v + '²' : String(t.v);
+    if (isLeaf(t)) {
+      if (!t.order) return String(t.v);
+      return t.order.root ? t.order.root + (t.v ** t.order.degree) : t.v + t.order.suffix;
+    }
     const s = render(t.l, t.op, false) + ' ' + t.op + ' ' + render(t.r, t.op, true);
     const p = PREC[t.op];
     const pp = parentOp ? PREC[parentOp] : 0;
@@ -63,7 +74,7 @@ import { setupClue } from './navi.js';
   }
 
   function features(t, f) {
-    if (isLeaf(t)) { if (t.sq) f.sq = true; return f; }
+    if (isLeaf(t)) { if (t.order) f.order = true; return f; }
     f[PREC[t.op]] = true;
     if (t.br) f.br = true;
     features(t.l, f);
@@ -87,7 +98,7 @@ import { setupClue } from './navi.js';
       if (seen.has(text)) continue;
       const f = features(tree, {});
       // Must actually test BODMAS: mixed precedence, brackets or orders.
-      if (!((f[1] && f[2]) || f.br || f.sq)) continue;
+      if (!((f[1] && f[2]) || f.br || f.order)) continue;
       remember(text);
       return { tree, text, ans };
     }
@@ -101,7 +112,7 @@ import { setupClue } from './navi.js';
 
   // ---------- Worked solution ----------
   function clone(t) {
-    return isLeaf(t) ? { v: t.v, sq: t.sq } : { op: t.op, l: clone(t.l), r: clone(t.r) };
+    return isLeaf(t) ? { v: t.v, order: t.order } : { op: t.op, l: clone(t.l), r: clone(t.r) };
   }
 
   const action = { '+': 'Add', '−': 'Subtract', '×': 'Multiply', '÷': 'Divide' };
@@ -113,9 +124,9 @@ import { setupClue } from './navi.js';
       if (!isLeaf(node)) {
         visit(node.l, depth);
         visit(node.r, depth);
-        if (!isLeaf(node.l) || node.l.sq || !isLeaf(node.r) || node.r.sq) return;
-      } else if (!node.sq) return;
-      const priority = depth * 4 + (node.sq ? 3 : PREC[node.op]);
+        if (!isLeaf(node.l) || node.l.order || !isLeaf(node.r) || node.r.order) return;
+      } else if (!node.order) return;
+      const priority = depth * 4 + (node.order ? 3 : PREC[node.op]);
       if (!best || priority > best.priority) best = { node, depth, priority };
     }
     visit(tree, 0);
@@ -126,12 +137,16 @@ import { setupClue } from './navi.js';
     const t = clone(tree);
     const steps = [];
     render(t, null, false);
-    while (!isLeaf(t) || t.sq) {
+    while (!isLeaf(t) || t.order) {
       const { node, depth } = nextOperation(t);
       const value = evaluate(node);
-      const label = (depth ? 'Inside brackets · ' : '') + (node.sq ? 'Square' : action[node.op]);
+      let label = (depth ? 'Inside brackets · ' : '') + (node.order ? node.order.name : action[node.op]);
+      if (node.order) {
+        const factors = Array(node.order.degree).fill(node.v).join(' × ');
+        label += ` · ${factors} = ${node.v ** node.order.degree}`;
+      }
       const calculation = render(node, null, false) + ' = ' + value;
-      delete node.op; delete node.l; delete node.r; delete node.br; delete node.sq;
+      delete node.op; delete node.l; delete node.r; delete node.br; delete node.order;
       node.v = value;
       steps.push({ label, calculation, remaining: node === t ? '' : render(t, null, false) });
     }
@@ -144,55 +159,20 @@ import { setupClue } from './navi.js';
   const submitBtn = $('submit'), feedback = $('feedback'), stepsEl = $('steps'), nextBtn = $('next');
   const review = $('review'), reviewTitle = $('review-title');
   const scoreEls = { correct: $('correct'), wrong: $('wrong'), streak: $('streak') };
-  const confettiEl = $('confetti');
+  const celebration = createCelebration($('confetti'));
   const score = { correct: 0, wrong: 0, streak: 0 };
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let current = null;
   let timer = 0;
   let locked = false;
   const resetClue = setupClue(() => {
     const { node, depth } = nextOperation(current.tree);
-    const part = node.sq ? `${node.v}²` : `${node.l.v} ${node.op} ${node.r.v}`;
-    return `${depth ? 'Peek inside the brackets. ' : ''}Try ${part} first. What does that little bit make?`;
+    const part = isLeaf(node) ? render(node) : `${node.l.v} ${node.op} ${node.r.v}`;
+    const hint = node.order?.root ? `Which number used as ${node.order.degree} equal factors makes ${node.v ** node.order.degree}?` :
+      node.order ? `Use ${node.v} as a factor ${node.order.degree} times.` : 'What does that little bit make?';
+    return `${depth ? 'Peek inside the brackets. ' : ''}Try ${part} first. ${hint}`;
   });
-
-  // Fixed pool of confetti pieces, reused on every celebration.
-  const COLORS = ['#fbb871', '#ff99a7', '#86ddd1', '#c4b8ff', '#fff1ab'];
-  const styles = ['confetti', 'stars', 'bubbles', 'streamers', 'firework', 'ripples',
-    'speedlines', 'petals', 'hearts', 'comets', 'pinwheel'];
-  const bag = [];
-  let lastStyle;
-  const pieces = [];
-  for (let i = 0; i < PARTICLE_COUNT; i++) {
-    const el = document.createElement('i');
-    el.style.color = COLORS[i % COLORS.length];
-    el.style.setProperty('--angle', (360 * i / PARTICLE_COUNT) + 'deg');
-    confettiEl.appendChild(el);
-    pieces.push(el);
-  }
-
-  function celebrate() {
-    if (reduceMotion.matches) return;
-    if (!bag.length) {
-      bag.push(...styles);
-      for (let i = bag.length - 1; i > 0; i--) {
-        const j = rand(0, i);
-        [bag[i], bag[j]] = [bag[j], bag[i]];
-      }
-      const end = bag.length - 1;
-      if (bag[end] === lastStyle) [bag[0], bag[end]] = [bag[end], bag[0]];
-    }
-    lastStyle = bag.pop();
-    for (const el of pieces) {
-      el.style.setProperty('--left', rand(0, 98) + '%');
-      el.style.setProperty('--top', rand(2, 94) + '%');
-      el.style.setProperty('--dx', rand(-40, 40) + 'px');
-      el.style.setProperty('--spin', rand(90, 430) + 'deg');
-      el.style.setProperty('--delay', rand(0, 160) + 'ms');
-    }
-    confettiEl.dataset.style = lastStyle;
-  }
+  setupJokes($('joke'), $('punchline'));
 
   function updateScore() {
     for (const k in score) scoreEls[k].textContent = score[k];
@@ -204,7 +184,7 @@ import { setupClue } from './navi.js';
     current = generate();
     resetClue();
     card.classList.remove('correct', 'wrong');
-    delete confettiEl.dataset.style;
+    celebration.reset();
     qEl.textContent = current.text + ' = ?';
     $('round').textContent = String(1 + score.correct + score.wrong).padStart(2, '0');
     feedback.textContent = '';
@@ -259,8 +239,8 @@ import { setupClue } from './navi.js';
     if (Number(raw) === current.ans) {
       score.correct++; score.streak++;
       card.classList.add('correct');
-      feedback.textContent = pick(['Correct! Nicely done.', 'Spot on! That’s correct.', 'Correct! Great work.']);
-      celebrate();
+      feedback.textContent = cheer();
+      celebration.play();
       timer = setTimeout(next, NEXT_DELAY_OK);
     } else {
       score.wrong++; score.streak = 0;

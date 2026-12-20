@@ -13,13 +13,29 @@ export function format({ n, d }) {
   return rest ? `${whole ? whole + ' ' : ''}${rest}/${d}` : String(whole);
 }
 
-export function parseAnswer(text) {
-  const match = /^(?:(\d{1,5})\s+)?(\d{1,5})\s*\/\s*(\d{1,5})$/.exec(text.trim());
-  if (!match) return /^\d{1,5}$/.test(text.trim()) ? fraction(Number(text), 1) : null;
-  const [, whole, top, bottom] = match;
-  const n = Number(top), d = Number(bottom);
-  if (!d || (whole !== undefined && n >= d)) return null;
-  return fraction(Number(whole || 0) * d + n, d);
+export function readParts(whole, top, bottom) {
+  for (const [field, text] of [['wholes', whole], ['top', top], ['bottom', bottom]]) {
+    if (text && !/^\d{1,5}$/.test(text)) return { field, error: 'Use only digits in this box. No slash needed.' };
+  }
+  if (!top && !bottom && whole) return { value: fraction(Number(whole), 1), text: whole, tip: '' };
+  if (!top) return { field: 'top', error: 'How many pieces? Fill the top box, or use just the whole-number box.' };
+  if (!bottom || Number(bottom) === 0) return { field: 'bottom', error: 'Fill the bottom box with the number of equal pieces in one whole. Use 1 or more.' };
+  const w = Number(whole), n = Number(top), d = Number(bottom);
+  const value = fraction(w * d + n, d);
+  const text = `${w ? w + ' ' : ''}${n}/${d}`;
+  const factor = gcd(n, d);
+  const tips = [];
+  if (factor > 1) tips.push(`Divide the top and bottom by ${factor}: ${n}/${d} = ${n / factor}/${d / factor}.`);
+  if (n >= d || n === 0) {
+    tips.push(value.d === 1 ?
+      `You can use just the whole-number box: ${format(value)}.` :
+      `Fill the whole-number box with ${Math.floor(value.n / value.d)}. The leftover part is ${value.n % value.d}/${value.d}. Mixed number: ${format(value)}.`);
+  } else if (factor === 1) {
+    tips.push(w ? 'You wrote a mixed number with its fraction in simplest form!' : 'Your fraction is already in simplest form!');
+  } else if (w) {
+    tips.push(`Keep the whole number: ${text} = ${format(value)}.`);
+  }
+  return { value, text, tip: tips.join(' ') };
 }
 
 export const compare = (a, b) => Math.sign(a.n * b.d - b.n * a.d);

@@ -84,6 +84,31 @@ button:disabled { opacity: .63; cursor: default; }
 .feedback:not(:empty) { margin-top: .9rem; font-weight: 650; color: #943f22; }
 .correct .feedback { color: var(--teal); }
 .correct .question { animation: nod .42s ease-out; }
+.joke-button { margin-top: .7rem; background: #fff5cd; color: #47321e; border-color: #79603d; box-shadow: 0 2px #79603d; }
+.joke-button:hover { background: #ffe699; }
+#punchline:empty { display: none; }
+#punchline:not(:empty) { margin-top: .55rem; background: #fff8df; color: #47321e; padding: .6rem .8rem; border-radius: .8rem; }
+.entry-example { margin: .6rem 0; font-size: .93rem; }
+.entry-example summary { width: fit-content; padding: .7rem .2rem; min-height: 3rem; cursor: pointer; color: var(--teal); font-weight: 750; }
+.entry-example p { margin-bottom: .3rem; }
+.win-sticker { display: none; }
+.correct .score-toast, .win .win-sticker, .correct .win-sticker { display: flex; align-items: center; }
+.correct .score-toast {
+  gap: .75rem; padding: .7rem .9rem; margin-top: 1rem; color: #174e38; background: #e4f6df;
+  border: 2px solid #466a50; border-radius: 1rem;
+}
+.correct .score-toast .feedback { margin: 0; color: inherit; }
+.win-sticker {
+  flex: none; justify-content: center; width: 2.45rem; height: 2.45rem; border: 2px solid #845419;
+  border-radius: 36% 50% 40% 50%; background: #ffe074; color: #674016; box-shadow: 0 2px #845419;
+  font-size: 1.5rem; transform: rotate(-8deg);
+}
+.win .win-sticker, .correct .win-sticker { animation: earn-star .7s ease-out; }
+@keyframes earn-star {
+  from { transform: translateY(.7rem) scale(.3) rotate(-65deg); }
+  55% { transform: translateY(-.22rem) scale(1.2) rotate(12deg); }
+  to { transform: rotate(-8deg); }
+}
 .wrong .question { animation: nudge .36s ease-out; }
 @keyframes nod { 40% { transform: translateY(-.22rem); } }
 @keyframes nudge { 30% { transform: translateX(-.2rem); } 65% { transform: translateX(.2rem); } }
@@ -216,5 +241,5 @@ button:disabled { opacity: .63; cursor: default; }
 }
 @media (prefers-reduced-motion: reduce) {
   .particles { display: none; }
-  .correct .question, .wrong .question, .particles[data-style] i { animation: none; }
+  .correct .question, .wrong .question, .particles[data-style] i, .win .win-sticker, .correct .win-sticker { animation: none; }
 }

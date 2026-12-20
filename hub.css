@@ -97,6 +97,23 @@
 .stack span:last-child { padding-top: .03em; }
 .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
 .choices button { font-size: 1.25rem; }
+.answer-parts { min-width: 0; border: 0; margin: 0; padding: 0; }
+.answer-parts legend { padding: 0; font-size: 1.15rem; font-weight: 850; }
+.part-grid {
+  display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.3fr); gap: .85rem;
+  align-items: center; max-width: 23rem; margin-top: .75rem; padding: .8rem;
+  border: 2px solid #8da49e; border-radius: 1rem; background: #edf8f3;
+}
+.part-grid label { display: grid; gap: .2rem; font-size: .85rem; color: #274c45; }
+.part-grid input { padding: .35rem; text-align: center; font-size: 1.25rem; font-weight: 750; }
+.fraction-parts label:first-child { padding-bottom: .35rem; border-bottom: 3px solid #284541; margin-bottom: .35rem; }
+.part-grid [aria-invalid="true"] { border: 2px solid #99451e; }
+.form-tip { margin: .65rem 0; padding: .8rem 1rem; border-radius: .75rem; background: #e4f6df; color: #1c493c; }
+.win .buddy { position: relative; isolation: isolate; overflow: hidden; background: #314a68; color: white; padding: .75rem; border-radius: 1rem; }
+.win .buddy .eyebrow { color: #fff3bd; }
+.win .buddy img { width: clamp(2.5rem, 8vw, 4rem); height: auto; }
+.win .buddy .win-sticker { position: absolute; top: .4rem; left: .4rem; width: 1.6rem; height: 1.6rem; font-size: 1rem; }
+@media (max-width: 28rem) { .joke-stop { grid-column: 1 / -1; } }
 .buddy { margin-bottom: .7rem; }
 .buddy h2 { font: 850 clamp(1.35rem, 3vw, 2rem)/1.25 var(--round); }
 .models { display: grid; gap: .7rem; margin: 1rem 0; }

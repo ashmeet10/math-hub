@@ -40,11 +40,25 @@
         </div>
         <div class="paper">
           <form id="fraction-form" autocomplete="off">
-            <label for="value">Your answer</label>
-            <p class="subtitle" id="format-hint">Try a fraction (3/4), a mixed number (1 1/2), or a whole number.</p>
+            <fieldset class="answer-parts" aria-describedby="format-hint">
+              <legend>Build your answer</legend>
+              <p class="subtitle" id="format-hint">Use the top and bottom for a fraction. Add a whole number only if you need one.</p>
+              <div class="part-grid">
+                <label class="whole-part" for="wholes">Whole number<input id="wholes" type="text" inputmode="numeric" maxlength="5" aria-describedby="error"></label>
+                <div class="fraction-parts">
+                  <label for="top">Top · numerator<input id="top" type="text" inputmode="numeric" maxlength="5" aria-describedby="error"></label>
+                  <label for="bottom">Bottom · denominator<input id="bottom" type="text" inputmode="numeric" maxlength="5" aria-describedby="error"></label>
+                </div>
+              </div>
+              <details class="entry-example">
+                <summary>Show me how</summary>
+                <p><b>3/4:</b> put 3 on top and 4 below. Leave “Whole number” empty.</p>
+                <p><b>1 1/2:</b> put 1 in “Whole number”, 1 on top and 2 below.</p>
+                <p><b>2:</b> put 2 in “Whole number”. Leave the other boxes empty.</p>
+                <p>Try the simplest fraction you know. For example, 2/4 and 1/2 are both correct, but 1/2 uses smaller numbers.</p>
+              </details>
+            </fieldset>
             <div class="controls">
-              <input id="value" aria-describedby="format-hint error" type="text" maxlength="24" required
-                     enterkeyhint="done" autocapitalize="off" spellcheck="false">
               <button>Check answer</button>
             </div>
             <p id="error" class="feedback" role="status"></p>
@@ -61,9 +75,12 @@
           </div>
           <section id="fraction-review" aria-labelledby="outcome" hidden>
             <div class="buddy">
+              <div class="particles" id="confetti" aria-hidden="true"></div>
               <img src="navi.svg" alt="" width="68" height="68">
               <div><p class="eyebrow">Navi’s sketchbook</p><h2 id="outcome" tabindex="-1"></h2></div>
+              <span class="win-sticker" aria-hidden="true">★</span>
             </div>
+            <p id="form-tip" class="form-tip" hidden></p>
             <p id="explanation"></p>
             <button type="button" class="cut-toggle" id="cuts" aria-controls="models" aria-pressed="false" hidden>Show original cuts</button>
             <div class="models" id="models"></div>
@@ -76,6 +93,8 @@
         <h2>Reading a strip</h2>
         <div class="sample-strip" aria-hidden="true"></div>
         <p>One outline is <b>one whole</b>. Here, 3 of 4 equal pieces are filled: <b>3/4</b>.</p>
+        <button type="button" class="joke-button" id="joke" aria-controls="punchline">Ask Navi for a joke</button>
+        <p id="punchline" role="status"></p>
       </aside>
     </div>
   </main>

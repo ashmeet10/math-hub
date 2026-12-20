@@ -22,6 +22,8 @@
         <p class="eyebrow">Welcome, explorer!</p>
         <h1>Navi’s Number Park</h1>
         <p class="speech" id="greeting" role="status">Hi, I’m Navi! Give me a high five, then pick a place to play.</p>
+        <div class="joke-stop"><button type="button" class="joke-button" id="joke" aria-controls="punchline">Ask Navi for a joke</button>
+          <p id="punchline" role="status"></p></div>
       </div>
       <button id="high-five" type="button" aria-controls="greeting" aria-label="Give Navi a high five">
         <svg viewBox="0 0 200 200" role="img" aria-label="Navi, a smiling Sikh kid in a blue patka"><use href="navi.svg#portrait"/><use class="navi-hand" href="navi.svg#hand"/></svg>
@@ -50,7 +52,8 @@
     </nav>
   </main>
   <script type="module">
-    import { onNaviTap } from './navi.js';
+    import { onNaviTap, setupJokes } from './navi.js';
+    setupJokes(document.getElementById('joke'), document.getElementById('punchline'));
     const lines = [
       'High five! Five fingers make how many pairs? Tap my hand to find out.',
       'Two pairs, with one finger left over! Ready for another?',

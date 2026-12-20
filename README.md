@@ -1,6 +1,6 @@
 # MathHub
 
-A touch-friendly maths playground. High-five Navi, a young Sikh guide, for a finger-counting riddle. Explore Bracket Mountain and Fraction Cove on the illustrated map; tap, hover or focus a trail for a preview. Both activities generate questions in the browser without a question bank or saved student data.
+A touch-friendly maths playground. High-five Navi, a young Sikh guide, for a finger-counting riddle or ask for a maths joke and tap to reveal the punchline. Explore Bracket Mountain and Fraction Cove on the illustrated map; tap, hover or focus a trail for a preview. Both activities generate questions in the browser without a question bank or saved student data.
 
 **Live:** [Navi’s Number Park](https://ashmeet10.github.io/math-hub/)
 
@@ -10,9 +10,11 @@ A touch-friendly maths playground. High-five Navi, a young Sikh guide, for a fin
 
 Pick one of six game tiles: addition or subtraction with simple fractions or mixed numbers, or finding the bigger or smaller fraction. Use touch or the arrow keys to choose. Ask Navi for a clue about the current puzzle without submitting an answer. Equivalent answers (including improper fractions) count as correct. After each answer, Navi draws equal-width whole strips. Switch between original and common cuts when denominators differ; dotted pieces show additions and crossed-out pieces show subtractions. The student controls when to move on.
 
+Build an answer without typing slashes: put the numerator on top and the denominator below. For a mixed number, add the whole part in the left box. For a whole-number answer, use only that box. Navi celebrates equivalent answers and shows how to reduce the fraction or group the pieces into wholes.
+
 ## BODMAS Practice
 - **Ask Navi** – tap the guide for the first operation to try, without revealing the answer. Reduced-motion mode keeps clues and high fives available without movement.
-- **No question bank** – every question is built procedurally as a random expression tree (3–5 small whole numbers, `+ − × ÷`, brackets where needed, occasional squares).
+- **No question bank** – every question is built procedurally as a random expression tree (3–5 terms, `+ − × ÷`, brackets where needed, and occasional squares, cubes, square roots or cube roots). Roots use only perfect squares or cubes, and worked steps show the matching multiplication.
 - **Not too hard** – answers and every intermediate step are whole numbers between 0 and 999, final answers ≤ 200, divisions are always exact.
 - **Recent questions** – a bounded in-memory set avoids repeating the last 2,000 questions.
 - **Correct answer** – a short celebration, then the next question. Confetti and ten other effects play in shuffled order; reduced-motion mode uses text feedback instead.
