@@ -1,5 +1,5 @@
 {
   "private": true,
-  "scripts": { "test": "node --test mobile.test.cjs" },
+  "scripts": { "test": "node --test mobile.test.cjs trails.test.cjs" },
   "devDependencies": { "playwright": "1.66.1" }
 }

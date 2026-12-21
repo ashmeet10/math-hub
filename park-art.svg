@@ -35,6 +35,36 @@
     <path d="m194 19-36 50h36Z" fill="#ff785f"/><path d="m204 30 27 39h-27Z" fill="#fff1ba"/>
     <path d="M273 112q66-32 127-24v24Z" fill="#ffd994"/><use href="#spark" x="136" y="31"/>
   </symbol>
+  <symbol id="measurement" viewBox="0 0 400 112">
+    <path d="M0 0h400v112H0z" fill="#fae6b9"/><path d="M0 89q90-17 197-1t203-5v29H0z" fill="#ddbb93"/>
+    <g transform="rotate(-8 195 57)" stroke="#654a37" stroke-width="2">
+      <rect x="67" y="34" width="216" height="43" rx="6" fill="#ffd663"/>
+      <path d="M79 35v18m12-18v9m12-9v18m12-18v9m12-9v18m12-18v9m12-9v18m12-18v9m12-9v18m12-18v9m12-9v18m12-18v9m12-9v18m12-18v9m12-9v18m12-18v9" fill="none"/>
+    </g>
+    <circle cx="301" cy="51" r="32" fill="#fffbec" stroke="#3b5565" stroke-width="4"/><path d="M301 29v23l16 8" stroke="#396968" stroke-width="4" fill="none"/>
+    <use href="#spark" x="48" y="28"/><use href="#spark" x="343" y="53"/>
+  </symbol>
+  <symbol id="space" viewBox="0 0 400 112">
+    <path d="M0 0h400v112H0z" fill="#d3ede6"/><path d="m0 88 71-22 98 18 105-24 126 23v29H0Z" fill="#9ecaa0"/>
+    <path d="m60 45 39-19 42 17-39 21Z" fill="#f3c970"/><path d="m60 45 42 19v35L60 79Z" fill="#d89e59"/><path d="m102 64 39-21v36l-39 20Z" fill="#b87b4c"/>
+    <circle cx="250" cy="55" r="38" fill="#fff7df" stroke="#467b81" stroke-width="4"/>
+    <path d="m264 27-9 33-20 23 9-33Z" fill="#705da6"/><path d="m264 27-9 33-11-10Z" fill="#ea835d"/>
+    <use href="#pine" x="323" y="55"/><use href="#spark" x="167" y="21"/>
+  </symbol>
+  <symbol id="statistics" viewBox="0 0 400 112">
+    <path d="M0 0h400v112H0z" fill="#dbe5fd"/><use href="#cloud" transform="translate(48 12) scale(.8)"/>
+    <path d="M0 90q104-21 217 0t183-4v26H0Z" fill="#acccbf"/>
+    <g stroke="#36546a" stroke-width="2"><path d="M108 87V56h29v31" fill="#60b7a3"/><path d="M154 87V33h29v54" fill="#ffb772"/>
+    <path d="M200 87V43h29v44" fill="#a896d7"/><path d="M246 87V22h29v65" fill="#66b6ce"/><path d="M94 87h199"/></g>
+    <use href="#spark" x="303" y="33"/>
+  </symbol>
+  <symbol id="probability" viewBox="0 0 400 112">
+    <path d="M0 0h400v112H0z" fill="#ffe1ce"/><path d="M0 8q194 53 400-2" stroke="#876f8e" fill="none"/>
+    <path d="m44 19 14 25 15-20m244-4 18 25 12-29" fill="#a091d3"/>
+    <circle cx="172" cy="58" r="38" fill="#ffd26f" stroke="#634c71" stroke-width="3"/><path d="M172 58V20a38 38 0 0 1 38 38Z" fill="#59b5ac"/>
+    <path d="M172 58v38a38 38 0 0 1-38-38Z" fill="#e69ba2"/><path d="m180 44-5 19-9 8Z" fill="#3c3a62"/>
+    <g transform="rotate(10 246 66)"><rect x="223" y="43" width="46" height="46" rx="8" fill="#fffdfa" stroke="#665173" stroke-width="2"/><g fill="#68587c"><circle cx="234" cy="54" r="4"/><circle cx="246" cy="66" r="4"/><circle cx="258" cy="78" r="4"/></g></g>
+  </symbol>
   <symbol id="pizza" viewBox="0 0 48 48" stroke="#573c43" stroke-width="2" stroke-linejoin="round">
     <path d="M22 23 39 15A19 19 0 1 0 40 29Z" fill="#ffbf64"/>
     <path d="M22 23 36 17A16 16 0 1 0 37 28Z" fill="#ffe185" stroke="none"/>

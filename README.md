@@ -1,10 +1,21 @@
 # MathHub
 
-A touch-friendly maths playground. High-five Navi, a young Sikh guide, for a finger-counting riddle or ask for a maths joke and tap to reveal the punchline. Explore Bracket Mountain and Fraction Cove on the illustrated map; tap, hover or focus a trail for a preview. Both activities generate questions in the browser without a question bank or saved student data.
+A touch-friendly maths playground. Explore six topic trails on Navi’s illustrated map without choosing a school year. Tap, hover or focus a trail for a preview. Practice runs in the browser with no accounts or saved student data.
 
 **Live:** [Navi’s Number Park](https://ashmeet10.github.io/math-hub/)
 
 **Access:** The GitHub Pages site is public. Anyone with a lesson URL can open it without signing in. To limit access to a class, use a host that checks sign-in and class membership before serving any page or asset, then disable the public Pages deployment.
+
+## Explore the four topic trails
+
+| Trail | What children can do |
+| --- | --- |
+| [Workshop Wharf](https://ashmeet10.github.io/math-hub/trail.html?trail=measurement) | Choose and convert metric units; measure gardens and missing sides; read clocks, calendars and shuttle timetables; estimate, measure and build angles. |
+| [Compass Camp](https://ashmeet10.github.io/math-hub/trail.html?trail=space) | Explore polygons, solids, nets and slices; translate, reflect and rotate; find symmetry; navigate grid references and signed coordinates. |
+| [Data Lookout](https://ashmeet10.github.io/math-hub/trail.html?trail=statistics) | Record a bird tally; read and compare tables, pictographs, column graphs, dot plots and line graphs; describe distributions and find mean, median, mode and range. |
+| [Chance Carnival](https://ashmeet10.github.io/math-hub/trail.html?trail=probability) | Use chance words, build complete sample spaces, compare event likelihoods and express probabilities as fractions, decimals and percentages. |
+
+Pick an activity tile, ask Navi for a clue, then check an answer. The diagram and explanation stay until **Next puzzle**. Subsequent puzzles rotate through variations of the chosen skill.
 
 ## Fraction Studio
 

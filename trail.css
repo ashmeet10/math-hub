@@ -1,0 +1,37 @@
+.trail-room { max-width: 62rem; }
+.trail-room .intro { background: #e7f2dc; }
+.trail-room .board { background-color: #274c66; }
+.trail-room .puzzle { font-size: clamp(1.2rem, 3vw, 1.65rem); line-height: 1.35; margin-top: .55rem; }
+.activity-grid, .answer-options { display: grid; gap: .55rem; grid-template-columns: repeat(auto-fit,minmax(min(100%, 10rem),1fr)); }
+.activity-grid label, .answer-options label {
+  display: flex; align-items: center; gap: .55rem; padding: .5rem .75rem; min-height: 3rem;
+  cursor: pointer; border: 2px solid #969ab2; border-radius: .8rem; background: #fff3d4; color: var(--ink);
+}
+.activity-grid label:has(:checked), .answer-options label:has(:checked) { background: #e1efdc; border-color: #276258; }
+.activity-grid input, .answer-options input { accent-color: #374c86; flex: none; width: 1.1rem; height: 1.1rem; min-height: 0; }
+.illustration { display: grid; justify-items: start; gap: .5rem; }
+.illustration:not(:empty) { margin-bottom: 1rem; }
+.diagram { display: block; width: 100%; max-width: 22rem; max-height: 17rem; background: #f1f6f7; border-radius: .8rem; font-family: var(--round); }
+.trail-room .illustration { overflow-x: auto; }
+.trail-room table { border-collapse: collapse; background: #fffdf6; font-size: clamp(.85rem, 2.5vw, 1rem); }
+.trail-room th, .trail-room td { border: 1px solid #9faab5; padding: .3rem .5rem; text-align: center; }
+.trail-room thead th { background: #dfefeb; }
+.trail-room caption { text-align: left; padding-bottom: .35rem; font-weight: 750; }
+.trail-room .entry { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; }
+.trail-room .entry label { display: grid; gap: .2rem; }
+.trail-room .entry input { width: 7rem; }
+.trail-room .entry input[type="range"] { width: min(16rem, 100%); accent-color: #306d63; }
+.trail-room .entry fieldset, .trail-room fieldset.answer-options { border: 0; margin: 0; padding: 0; min-width: 0; }
+.answer-options legend { margin-bottom: .45rem; font-weight: 700; }
+.trail-room .check, .trail-room #next { margin-top: .75rem; }
+.trail-room .review { margin-top: .8rem; }
+.trail-room #comparison { font-weight: 750; margin: .4rem 0; }
+.answer-diagram { margin: .65rem 0; }
+.survey-buttons { display: flex; gap: .5rem; flex-wrap: wrap; margin: .5rem 0; }
+.survey-buttons button { padding: .4rem .8rem; }
+#survey:not(:empty) { padding: .8rem; margin-bottom: .75rem; background: #fff2cc; border-radius: .75rem; }
+@media(max-width: 34rem) {
+  .activity-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .activity-grid label { padding: .4rem; font-size: .85rem; }
+  .trail-room th, .trail-room td { padding: .25rem .3rem; }
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ebf8ff">
+  <title>Explore a trail · MathHub</title>
+  <link rel="icon" href="navi.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="hub.css">
+  <link rel="stylesheet" href="trail.css">
+</head>
+<body>
+  <main class="studio trail-room">
+    <header class="masthead">
+      <a class="brand" href="./" aria-label="MathHub home"><span class="logo" aria-hidden="true">÷</span> MathHub</a>
+      <span class="edition" id="strand">Number Park</span>
+    </header>
+    <div class="intro">
+      <p class="eyebrow" id="tagline">Navi’s trails</p>
+      <h1 id="title">Explore a trail</h1>
+      <p id="description">Choose a trail on the <a href="./">play map</a>.</p>
+      <svg class="trail-art" viewBox="0 0 400 112" aria-hidden="true"><use id="art"/></svg>
+    </div>
+    <div id="play" hidden>
+      <fieldset class="skills" id="activities"><legend>Pick an activity</legend><div class="activity-grid" id="tiles"></div></fieldset>
+      <section class="sheet" aria-label="Practice puzzle">
+        <div class="board"><p class="sheet-label" id="game"></p><h2 class="puzzle" id="prompt" tabindex="-1"></h2></div>
+        <div class="paper">
+          <div class="illustration" id="visual"></div>
+          <div id="survey"></div>
+          <form id="answer-form" autocomplete="off" novalidate>
+            <div id="inputs"></div>
+            <p class="feedback" id="error" role="status"></p>
+            <button type="submit" class="check" id="check">Check answer</button>
+          </form>
+          <div class="clue-box" id="clue-box">
+            <button type="button" class="ask-navi" id="ask-navi" aria-controls="navi-clue" aria-expanded="false">
+              <svg viewBox="0 0 200 200" aria-hidden="true"><use href="navi.svg#portrait"/><use class="navi-hand" href="navi.svg#hand"/></svg>
+              Ask Navi for a clue
+            </button>
+            <p class="clue" id="navi-clue" role="status" hidden></p>
+          </div>
+          <section id="review" class="review" hidden>
+            <div class="buddy">
+              <div id="confetti" class="particles" aria-hidden="true"></div>
+              <img src="navi.svg" width="56" height="56" alt="">
+              <div><p class="eyebrow">Navi’s field notes</p><h2 id="outcome" tabindex="-1"></h2></div>
+              <span class="win-sticker" aria-hidden="true">★</span>
+            </div>
+            <p id="comparison"></p><p id="why"></p>
+            <button id="next" type="button">Next puzzle →</button>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="trails/play.js"></script>
+</body>
+</html>
