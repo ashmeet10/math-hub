@@ -13,7 +13,7 @@
   <main class="studio" id="card">
     <header class="masthead">
       <a class="brand" href="./" aria-label="MathHub home"><span class="logo" aria-hidden="true">÷</span> MathHub</a>
-      <span class="edition">Trail 1 · Number Park</span>
+      <span class="edition">Trail 1 · Maths Quest</span>
     </header>
     <div class="intro">
       <p class="eyebrow">Bracket Mountain</p>
@@ -36,14 +36,8 @@
                      maxlength="6" placeholder="Whole number" required>
               <button type="submit" id="submit">Check answer</button>
             </div>
-            <div class="clue-box">
-              <button type="button" class="ask-navi" id="ask-navi" aria-controls="navi-clue" aria-expanded="false">
-                <svg viewBox="0 0 200 200" aria-hidden="true"><use href="navi.svg#portrait"/><use class="navi-hand" href="navi.svg#hand"/></svg>
-                Ask Navi for a clue
-              </button>
-              <p class="clue" id="navi-clue" role="status" hidden></p>
-            </div>
           </form>
+          <div id="navi-dock"></div>
           <div class="score-toast"><span class="win-sticker" aria-hidden="true">★</span><p class="feedback" id="feedback" role="status"></p></div>
           <section class="review" id="review" aria-labelledby="review-title" hidden>
             <p class="eyebrow"><img src="navi.svg" width="40" height="40" alt=""> Navi’s trail notes</p>
@@ -72,8 +66,6 @@
             <p>3² = 3 × 3 = 9. Undo it: √9 = 3.</p>
             <p>2³ = 2 × 2 × 2 = 8. Undo it: ∛8 = 2.</p>
           </details>
-          <button type="button" class="joke-button" id="joke" aria-controls="punchline">Ask Navi for a joke</button>
-          <p id="punchline" role="status"></p>
         </section>
         <section class="stats">
           <h2>This session</h2>

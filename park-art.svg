@@ -7,9 +7,6 @@
     <g id="summit"><path d="m0 110 75-99a7 7 0 0 1 11 0l77 99Z" fill="#826acd"/><path d="m61 29 14-18a7 7 0 0 1 11 0l15 19-11-3-8 7-10-10Z" fill="#fff7e2"/></g>
   </defs>
   <symbol id="park" viewBox="0 0 700 230" fill="none">
-    <path fill="#adedef" d="M0 0h700v230H0z"/>
-    <circle cx="602" cy="48" r="32" fill="#ffe478"/>
-    <g stroke="#ffe478" stroke-width="4" stroke-linecap="round"><path d="m602 5 1-4m-45 47h-7m16-31-5-5m79 5 5-5m-6 66 5 5m2-36h7"/></g>
     <use href="#cloud" x="85" y="33"/><use href="#cloud" x="366" y="23"/><use href="#cloud" x="644" y="82"/>
     <path d="M0 177Q120 97 239 168t243-10q104-80 218-29v101H0Z" fill="#77cbbb"/>
     <path d="M0 191q163-36 313 4t387-42v77H0Z" fill="#a6e17c"/>

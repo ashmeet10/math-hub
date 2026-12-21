@@ -14,12 +14,12 @@
   <main class="studio trail-room">
     <header class="masthead">
       <a class="brand" href="./" aria-label="MathHub home"><span class="logo" aria-hidden="true">÷</span> MathHub</a>
-      <span class="edition" id="strand">Number Park</span>
+      <span class="edition" id="strand">Maths Quest</span>
     </header>
     <div class="intro">
       <p class="eyebrow" id="tagline">Navi’s trails</p>
       <h1 id="title">Explore a trail</h1>
-      <p id="description">Choose a trail on the <a href="./">play map</a>.</p>
+      <p id="description"><a href="./#trails">Choose a maths trail</a> to begin.</p>
       <svg class="trail-art" viewBox="0 0 400 112" aria-hidden="true"><use id="art"/></svg>
     </div>
     <div id="play" hidden>
@@ -35,13 +35,7 @@
             <p class="feedback" id="error" role="status"></p>
             <button type="submit" class="check" id="check">Check answer</button>
           </form>
-          <div class="clue-box" id="clue-box">
-            <button type="button" class="ask-navi" id="ask-navi" aria-controls="navi-clue" aria-expanded="false">
-              <svg viewBox="0 0 200 200" aria-hidden="true"><use href="navi.svg#portrait"/><use class="navi-hand" href="navi.svg#hand"/></svg>
-              Ask Navi for a clue
-            </button>
-            <p class="clue" id="navi-clue" role="status" hidden></p>
-          </div>
+          <div id="navi-dock"></div>
           <section id="review" class="review" hidden>
             <div class="buddy">
               <div id="confetti" class="particles" aria-hidden="true"></div>
@@ -52,8 +46,6 @@
             <p id="comparison"></p><p id="why"></p>
             <button id="next" type="button">Next puzzle →</button>
           </section>
-          <div class="joke-stop"><button type="button" class="joke-button" id="joke" aria-controls="punchline">Ask Navi for a joke</button>
-            <p id="punchline" role="status"></p></div>
         </div>
       </section>
     </div>

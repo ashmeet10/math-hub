@@ -194,7 +194,7 @@ test('Clues follow the current puzzle without grading it; changing a game clears
   const page = await browser.newPage();
   t.after(() => page.context().close());
   await page.goto(url);
-  const ask = page.getByRole('button', { name: 'Ask Navi for a clue' }), bubble = page.locator('#navi-clue');
+  const ask = page.getByRole('button', { name: 'Talk to Navi' }), bubble = page.locator('#navi-clue');
   await ask.click();
   const firstMove = /Try (.+?) first/.exec(await bubble.innerText())[1];
   assert.ok((await page.locator('#question').innerText()).includes(firstMove));
@@ -203,8 +203,19 @@ test('Clues follow the current puzzle without grading it; changing a game clears
   await ask.click();
   assert.equal(await bubble.isVisible(), false);
   await page.goto(new URL('fractions.html', hub).href);
+  assert.equal(await page.locator('#joke').count(), 0);
+  await page.locator('#fraction-form button').click();
+  assert.match(await bubble.innerText(), /work through this one together/);
+  assert.equal(await page.locator('#top').evaluate(el => el === document.activeElement), true);
+  await page.keyboard.press('Escape');
+  assert.equal(await bubble.isVisible(), false);
+  await page.locator('#fraction-form button').click();
+  assert.equal(await bubble.isVisible(), false);
   await ask.click();
   assert.match(await bubble.innerText(), /Join the filled pieces/);
+  await page.getByRole('button', { name: 'Close Navi’s help' }).click();
+  assert.equal(await ask.evaluate(el => el === document.activeElement), true);
+  await ask.click();
   await page.locator('input[value="add"]').focus();
   await page.keyboard.press('ArrowRight');
   assert.ok(await page.locator('input[value="subtract"]').isChecked());
@@ -216,6 +227,25 @@ test('Clues follow the current puzzle without grading it; changing a game clears
   assert.equal(await ask.isVisible(), false);
   await page.locator('#another').click();
   assert.equal(await ask.getAttribute('aria-expanded'), 'false');
+});
+
+test('Home follows the local clock across theme boundaries and links straight to the trails', async t => {
+  const page = await browser.newPage({ ...devices['iPad Mini'], timezoneId: 'Australia/Sydney' });
+  t.after(() => page.context().close());
+  await page.clock.install({ time: new Date('2026-12-20T17:59:50Z') }); // 04:59:50 in Sydney
+  await page.goto(hub);
+  const backgrounds = new Set();
+  for (const [elapsed, sky, label] of [[0,'night','stargazer'],[11000,'morning','morning'],
+    [7*3600000,'day','afternoon'],[5*3600000,'evening','evening'],[3*3600000,'night','stargazer']]) {
+    if (elapsed) await page.clock.fastForward(elapsed);
+    await page.waitForFunction(value => document.documentElement.dataset.sky === value, sky);
+    assert.ok((await page.locator('#day-greeting').textContent()).includes(label));
+    assert.equal(await page.locator('.night-sky').isVisible(), sky === 'night');
+    backgrounds.add(await page.locator('html').evaluate(el => getComputedStyle(el).backgroundColor));
+  }
+  assert.equal(backgrounds.size, 4);
+  await page.getByRole('link', { name: 'Choose a trail' }).tap();
+  assert.equal(new URL(page.url()).hash, '#trails');
 });
 
 // Independent arithmetic oracle for the displayed expression, not its generating tree.

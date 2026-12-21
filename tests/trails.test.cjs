@@ -224,7 +224,7 @@ test('Fresh-puzzle guard ends a finite net activity and remembers it across tile
   assert.match(await page.locator('#prompt').innerText(), /No fresh puzzle/);
 });
 
-test('Remainder working does not grade the answer; all joke setups and punchlines are distinct', async (t) => {
+test('Remainder working does not grade the answer or load jokes during the lesson', async (t) => {
   const page = await visit(t, 'operations');
   await page.getByRole('radio', { name: 'What about the remainder?' }).check();
   const [total, each] = (await page.locator('#prompt').innerText()).match(/\d+/g).map(Number);
@@ -237,12 +237,23 @@ test('Remainder working does not grade the answer; all joke setups and punchline
   await page.getByLabel('Left over (remainder)').fill(String(total % each));
   await page.locator('#check').tap();
   assert.match(await page.locator('#outcome').innerText(), /^Correct/);
+  assert.equal(await page.locator('#joke').count(), 0);
+  assert.ok(await page.evaluate(() => performance.getEntriesByType('resource').every(e => !e.name.endsWith('/jokes.js'))));
+});
+
+test('The home joke break loads on demand and tells every joke without repeating', async t => {
+  const page = await visit(t, null);
+  assert.ok(await page.evaluate(() => performance.getEntriesByType('resource').every(e => !e.name.endsWith('/jokes.js'))));
+  await page.getByRole('button', { name: 'Ask Navi for a joke' }).tap();
+  await page.getByRole('button', { name: 'Tell me the punchline!' }).waitFor();
   const counts = await page.evaluate(() => {
     const button = document.getElementById('joke'),
       out = document.getElementById('punchline');
-    const setups = new Set(),
+    const setups = new Set([out.textContent]),
       ends = new Set();
-    let turns = 0;
+    button.click();
+    ends.add(out.textContent);
+    let turns = 1;
     while (!button.disabled && turns < 100) {
       button.click();
       setups.add(out.textContent);

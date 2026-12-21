@@ -1,5 +1,6 @@
 import { angleDrawing, esc, table } from './tools.js';
-import { setupClue, setupJokes, cheer } from '../navi.js';
+import { cheer } from '../navi.js';
+import { setupCompanion } from '../companion.js';
 import { practiceRun, puzzleKey } from '../practice-run.js';
 import { createCelebration } from '../celebration.js';
 
@@ -51,7 +52,7 @@ function start(name, strand, description, activities) {
   let selected = 0,
     q,
     counts;
-  const resetClue = setupClue(
+  const navi = setupCompanion(
       () => q.hint,
       () =>
         q.collect
@@ -72,7 +73,6 @@ function start(name, strand, description, activities) {
     )
     .join('');
   $('play').hidden = false;
-  setupJokes($('joke'), $('punchline'));
   $('mountain-link').hidden = key !== 'operations';
 
   function showSurvey() {
@@ -106,10 +106,11 @@ function start(name, strand, description, activities) {
     $('review').querySelector('.answer-diagram')?.remove();
     $('game').textContent = label;
     if (!q) {
-      $('prompt').textContent = 'No fresh puzzle found in this activity. Pick another tile or visit the play map!';
+      $('prompt').textContent = 'No fresh puzzle found in this activity. Pick another tile or choose another trail on MathHub!';
       $('visual').replaceChildren();
       $('survey').replaceChildren();
-      $('answer-form').hidden = $('clue-box').hidden = $('review').hidden = true;
+      $('answer-form').hidden = $('review').hidden = true;
+      navi.hide();
       if (focus) $('prompt').focus();
       return;
     }
@@ -121,8 +122,7 @@ function start(name, strand, description, activities) {
     $('review').hidden = true;
     $('review').classList.remove('win');
     $('answer-form').hidden = false;
-    $('clue-box').hidden = false;
-    resetClue();
+    navi.reset();
     celebration.reset();
     if (q.collect) {
       counts = q.collect.labels.map(() => 0);
@@ -194,6 +194,7 @@ function start(name, strand, description, activities) {
       const picks = [...$('inputs').querySelectorAll('input:checked')].map((el) => q.options[el.value]);
       if (!picks.length) {
         $('error').textContent = 'Choose an answer first.';
+        navi.offer();
         $('inputs').querySelector('input').focus();
         return;
       }
@@ -214,6 +215,7 @@ function start(name, strand, description, activities) {
       if (invalid >= 0 || (q.kind === 'fraction' && Number(values[1]) === 0)) {
         $('error').textContent =
           invalid >= 0 ? 'Enter a number in each box first.' : 'The denominator must be greater than zero.';
+        navi.offer();
         inputs[invalid >= 0 ? invalid : 1].focus();
         return;
       }
@@ -229,7 +231,7 @@ function start(name, strand, description, activities) {
       submitted = values.join(q.kind === 'fraction' ? '/' : ', ');
     }
     $('answer-form').hidden = true;
-    $('clue-box').hidden = true;
+    navi.hide();
     $('review').hidden = false;
     $('outcome').textContent = correct ? cheer() : 'Not correct yet. Let’s work it out!';
     $('comparison').textContent = correct

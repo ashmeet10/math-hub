@@ -2,7 +2,9 @@
 
 A touch-friendly maths playground. Explore nine topic trails on Navi’s illustrated map without choosing a school year. Tap, hover or focus a trail for a preview. Practice runs in the browser with no accounts or saved student data.
 
-**Live:** [Navi’s Number Park](https://ashmeet10.github.io/math-hub/)
+**Live:** [Navi’s Maths Quest](https://ashmeet10.github.io/math-hub/)
+
+On the home page, **Choose a trail** jumps to the lessons. The sky and page background follow the device’s local clock: morning from 05:00, afternoon from 12:00, sunset from 17:00 and night from 20:00. No location permission is needed. The home page is also the only place to take a joke break.
 
 **Access:** The GitHub Pages site is public. Anyone with a lesson URL can open it without signing in. To limit access to a class, use a host that checks sign-in and class membership before serving any page or asset, then disable the public Pages deployment.
 
@@ -18,7 +20,7 @@ A touch-friendly maths playground. Explore nine topic trails on Navi’s illustr
 | [Data Lookout](https://ashmeet10.github.io/math-hub/trail.html?trail=statistics) | Record a bird tally; read and compare tables, pictographs, column graphs, dot plots and line graphs; describe distributions and find mean, median, mode and range. |
 | [Chance Carnival](https://ashmeet10.github.io/math-hub/trail.html?trail=probability) | Use chance words, build complete sample spaces, compare event likelihoods and express probabilities as fractions, decimals and percentages. |
 
-Pick an activity tile, ask Navi for a clue, then tap **Still stuck? Show me a step** for more help without submitting. The review stays until **Next puzzle**. Each trail also has a shuffled deck of 55 maths jokes with tap-to-reveal teaching punchlines.
+Tap Navi’s portrait during a puzzle to open a speech bubble. Navi offers a hint first, then a worked step on request. After an incomplete entry, Navi can offer help once without taking focus or grading the answer. Close the bubble with **×**, Escape or a tap on Navi. On smaller screens the companion sits in the worksheet instead of covering the answer boxes. The review stays until **Next puzzle**.
 
 **No repeats in a practice run:** puzzles already shown on the open lesson page are not served again, even when switching activity tiles. Reordering answer buttons does not make a new puzzle. When no fresh puzzle is found, the activity stops instead of recycling one. History is memory-only: reloading or opening the page anew starts a new run, so questions can recur across visits.
 
@@ -40,6 +42,8 @@ Build an answer without typing slashes: put the numerator on top and the denomin
 - **Lightweight** – plain HTML/CSS/JS, no production dependencies. All celebrations reuse 20 particles. Only correct answers schedule a timer.
 
 ## Run locally
+MathHub is a static GitHub Pages app: HTML, CSS, SVG and native JavaScript modules, with no production dependencies or build step. The shared trail player imports only the selected topic, and the 55-joke deck loads only on request at home. Playwright and Node are development tools, not downloads for students.
+
 ```sh
 python3 -m http.server
 ```

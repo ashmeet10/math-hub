@@ -13,7 +13,7 @@
   <main class="studio fraction-room">
     <header class="masthead">
       <a class="brand" href="./" aria-label="MathHub home"><span class="logo" aria-hidden="true">÷</span> MathHub</a>
-      <span class="edition">Trail 2 · Number Park</span>
+      <span class="edition">Trail 2 · Maths Quest</span>
     </header>
     <div class="intro">
       <p class="eyebrow">Fraction Cove</p>
@@ -66,13 +66,7 @@
           <div class="choices" id="choices" hidden>
             <button type="button" id="left-choice"></button><button type="button" id="right-choice"></button>
           </div>
-          <div class="clue-box" id="clue-box">
-            <button type="button" class="ask-navi" id="ask-navi" aria-controls="navi-clue" aria-expanded="false">
-              <svg viewBox="0 0 200 200" aria-hidden="true"><use href="navi.svg#portrait"/><use class="navi-hand" href="navi.svg#hand"/></svg>
-              Ask Navi for a clue
-            </button>
-            <p class="clue" id="navi-clue" role="status" hidden></p>
-          </div>
+          <div id="navi-dock"></div>
           <section id="fraction-review" aria-labelledby="outcome" hidden>
             <div class="buddy">
               <div class="particles" id="confetti" aria-hidden="true"></div>
@@ -93,8 +87,6 @@
         <h2>Reading a strip</h2>
         <div class="sample-strip" aria-hidden="true"></div>
         <p>One outline is <b>one whole</b>. Here, 3 of 4 equal pieces are filled: <b>3/4</b>.</p>
-        <button type="button" class="joke-button" id="joke" aria-controls="punchline">Ask Navi for a joke</button>
-        <p id="punchline" role="status"></p>
       </aside>
     </div>
   </main>

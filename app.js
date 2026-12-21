@@ -1,4 +1,5 @@
-import { cheer, setupClue, setupJokes } from './navi.js';
+import { cheer } from './navi.js';
+import { setupCompanion } from './companion.js';
 import { createCelebration } from './celebration.js';
 import { practiceRun } from './practice-run.js';
 
@@ -153,7 +154,7 @@ import { practiceRun } from './practice-run.js';
   let current = null;
   let timer = 0;
   let locked = false;
-  const resetClue = setupClue(() => {
+  const navi = setupCompanion(() => {
     const { node, depth } = nextOperation(current.tree);
     const part = isLeaf(node) ? render(node) : `${node.l.v} ${node.op} ${node.r.v}`;
     const hint = node.order?.root ? `Which number used as ${node.order.degree} equal factors makes ${node.v ** node.order.degree}?` :
@@ -163,7 +164,7 @@ import { practiceRun } from './practice-run.js';
     const first = solutionSteps(current.tree)[0];
     return `${first.label}: ${first.calculation}. ${first.remaining ? `Now try ${first.remaining}.` : ''}`;
   });
-  setupJokes($('joke'), $('punchline'));
+  input.addEventListener('invalid', navi.offer);
 
   function updateScore() {
     for (const k in score) scoreEls[k].textContent = score[k];
@@ -173,17 +174,18 @@ import { practiceRun } from './practice-run.js';
     clearTimeout(timer);
     timer = 0;
     current = generate();
-    resetClue();
     card.classList.remove('correct', 'wrong');
     celebration.reset();
     if (!current) {
+      navi.hide();
       locked = true;
       form.hidden = review.hidden = true;
       feedback.textContent = '';
-      qEl.textContent = 'No fresh climb in this run. Choose another trail on the MathHub map!';
+      qEl.textContent = 'No fresh climb in this run. Choose another trail on MathHub!';
       return;
     }
     qEl.textContent = current.text + ' = ?';
+    navi.reset();
     $('round').textContent = String(1 + score.correct + score.wrong).padStart(2, '0');
     feedback.textContent = '';
     review.hidden = true;
@@ -229,9 +231,11 @@ import { practiceRun } from './practice-run.js';
     const raw = input.value.trim();
     if (!/^-?\d+$/.test(raw)) {
       feedback.textContent = 'Please enter a whole number.';
+      navi.offer();
       return;
     }
     locked = true;
+    navi.hide();
     input.disabled = true;
     submitBtn.disabled = true;
     if (Number(raw) === current.ans) {

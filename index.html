@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ebf8ff">
   <meta name="description" content="Explore nine maths trails with Navi, from place value and decimals to strategy puzzles, maps, data and chance.">
-  <title>MathHub · Choose a lesson</title>
+  <title>Navi’s Maths Quest · MathHub</title>
   <link rel="icon" href="navi.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="hub.css">
@@ -14,13 +14,21 @@
   <main class="studio">
     <header class="masthead">
       <span class="brand"><span class="logo" aria-hidden="true">÷</span> MathHub</span>
-      <span class="edition">Play map</span>
+      <a class="trail-shortcut" href="#trails">Choose a trail ↓</a>
     </header>
     <section class="welcome">
-      <svg class="park-scene" viewBox="0 0 700 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="park-art.svg#park"/></svg>
+      <svg class="park-scene" viewBox="0 0 700 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g class="sun"><circle cx="445" cy="45" r="25" fill="#ffdd6d"/><circle cx="445" cy="45" r="32" fill="none" stroke="#fff4b1" stroke-width="3"/></g>
+        <g class="night-sky" fill="#fff6c4">
+          <path d="M462 18a26 26 0 1 0 20 38 24 24 0 0 1-20-38Z"/>
+          <path d="m308 13 2 6 6 2-6 2-2 6-2-6-6-2 6-2Zm260 38 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+          <circle cx="327" cy="57" r="2"/><circle cx="430" cy="11" r="2"/><circle cx="620" cy="31" r="3"/>
+        </g>
+        <use class="landscape" href="park-art.svg#park"/>
+      </svg>
       <div class="welcome-copy">
-        <p class="eyebrow">Welcome, explorer!</p>
-        <h1>Navi’s Number Park</h1>
+        <p class="eyebrow" id="day-greeting">Welcome, explorer!</p>
+        <h1>Navi’s Maths Quest</h1>
         <p class="speech" id="greeting" role="status">Hi, I’m Navi! Give me a high five, then pick a place to play.</p>
         <div class="joke-stop"><button type="button" class="joke-button" id="joke" aria-controls="punchline">Ask Navi for a joke</button>
           <p id="punchline" role="status"></p></div>
@@ -30,8 +38,8 @@
         <span>High five!</span>
       </button>
     </section>
-    <h2 class="section-title">Where to first?</h2>
-    <p class="subtitle">Tap a picture for a peek. Pick an arrow to play.</p>
+    <h2 class="section-title" id="trails" tabindex="-1">Choose your maths trail</h2>
+    <p class="subtitle">Tap a picture for a preview, or open a trail to start playing.</p>
     <nav class="lessons" aria-label="Math lessons">
       <article class="lesson">
         <h3><button class="preview" type="button" aria-controls="bodmas-peek" aria-expanded="false">
@@ -100,33 +108,6 @@
       </article>
     </nav>
   </main>
-  <script type="module">
-    import { onNaviTap, setupJokes } from './navi.js';
-    setupJokes(document.getElementById('joke'), document.getElementById('punchline'));
-    const lines = [
-      'High five! Five fingers make how many pairs? Tap my hand to find out.',
-      'Two pairs, with one finger left over! Ready for another?',
-      'Two hands, five fingers each. Tap to count them with me!',
-      'Five plus five makes ten. Double high five!'
-    ];
-    let turn = 0;
-    onNaviTap(document.getElementById('high-five'), () => {
-      document.getElementById('greeting').textContent = lines[turn];
-      turn = (turn + 1) % lines.length;
-    });
-    for (const card of document.querySelectorAll('.lesson')) {
-      const button = card.querySelector('.preview'), peek = card.querySelector('.peek');
-      function show(open) {
-        button.setAttribute('aria-expanded', String(open));
-        peek.hidden = !open;
-      }
-      card.addEventListener('pointerenter', event => {
-        if (event.pointerType === 'mouse') show(true);
-      });
-      card.addEventListener('focusin', () => show(true));
-      button.addEventListener('click', () => show(true));
-      card.addEventListener('keydown', event => { if (event.key === 'Escape') show(false); });
-    }
-  </script>
+  <script src="home.js" type="module"></script>
 </body>
 </html>

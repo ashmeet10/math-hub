@@ -1,3 +1,21 @@
+import { shuffle } from './trails/tools.js';
+
+export function setupJokes(button, bubble) {
+  const deck = shuffle(jokes);
+  let joke = 0, reveal = false;
+  function tell() {
+    bubble.textContent = deck[joke][reveal ? 1 : 0];
+    button.textContent = reveal ? 'Another maths joke' : 'Tell me the punchline!';
+    if (reveal && ++joke === deck.length) {
+      button.textContent = 'All jokes explored!';
+      button.disabled = true;
+    }
+    reveal = !reveal;
+  }
+  button.addEventListener('click', tell);
+  tell();
+}
+
 // Each punchline carries a fact children can check, not just a maths word.
 export const jokes = [
   ['Why did the cube pack six hats?', 'One for each face!'],
