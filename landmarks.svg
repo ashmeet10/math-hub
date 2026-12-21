@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <g id="fractions"><path d="M11 68h116l-20 21H36Z" fill="#a56948" stroke="#443c55" stroke-width="3"/>
+    <path d="M66 14v56" stroke="#494461" stroke-width="4"/><path d="M71 28v37h38Z" fill="#f7cf69" stroke="#765448" stroke-width="2"/>
+    <circle cx="48" cy="77" r="3" fill="#fff1ce"/><circle cx="61" cy="77" r="3" fill="#fff1ce"/></g>
+  <g id="fractions-part"><path d="M61 13 18 63h43Z" fill="#fff4cc" stroke="#6b4d55" stroke-width="2"/><path d="M61 13 41 63H18Z" fill="#ed886b"/></g>
+  <g id="decimals"><path d="M9 73h123v9H9zm9 9h7v10h-7zm97 0h7v10h-7z" fill="#845f4c"/>
+    <path d="M88 72V15h9v57Zm4-58-43 8 1 6 42-7Z" fill="#e1ae55" stroke="#625041" stroke-width="2"/>
+    <path d="M49 24v15" stroke="#46516b" stroke-width="2"/><rect x="22" y="52" width="31" height="21" rx="2" fill="#f2bc76" stroke="#625041" stroke-width="2"/>
+    <path d="m25 55 25 15m-25 0 25-15" stroke="#a56a45"/></g>
+  <g id="decimals-part"><path d="m42 45 7-7 8 7" fill="none" stroke="#46516b" stroke-width="2"/><rect x="36" y="45" width="27" height="21" rx="2" fill="#77c8bc" stroke="#365460" stroke-width="2"/><path d="m38 47 23 17m-23 0 23-17" stroke="#4b8e85"/></g>
+  <g id="measurement"><path d="M10 80h122v7H10z" fill="#785640"/><path d="M45 79V37h49v42Z" fill="#ffd9a1" stroke="#614a52" stroke-width="2"/>
+    <path d="m34 39 36-26 35 26Z" fill="#d87a69" stroke="#614a52" stroke-width="3"/><circle cx="70" cy="51" r="14" fill="#fff9df" stroke="#495975" stroke-width="2"/>
+    <path d="M65 79v-9h10v9" fill="#815b61"/></g>
+  <g id="measurement-part"><path d="M70 41v10l8 3" fill="none" stroke="#27655e" stroke-width="3"/><circle cx="70" cy="51" r="2" fill="#43435e"/></g>
+  <g id="bodmas"><path d="M4 84 41 33l20 26L86 21l49 63Z" fill="#8c7ac5" stroke="#514967" stroke-width="2"/>
+    <path d="m70 44 16-23 15 21-10-4-7 8-6-8Z" fill="#fff4d8"/><path d="M70 84q-17-9 5-17t12-15" fill="none" stroke="#f9d782" stroke-width="4"/><path d="M86 25V5" stroke="#53495e" stroke-width="2"/></g>
+  <g id="bodmas-part"><path d="m87 5 20 2-6 5 5 5-19-3Z" fill="#fc936f" stroke="#765057" stroke-width="2"/></g>
+  <g id="numbers"><path d="M27 81q-4-25 23-34h35q23 7 28 34Z" fill="#8a8abd" stroke="#4a456a" stroke-width="2"/>
+    <path d="M65 81v-9q6-10 13 0v9Z" fill="#ffdf91"/></g>
+  <g id="numbers-part"><path d="m47 47 32-19 8 14-32 19Zm28-20 25-14 12 21-25 14Z" fill="#f1c977" stroke="#52485a" stroke-width="3"/><path d="m98 13 13 21" stroke="#78b8cf" stroke-width="5"/></g>
+  <g id="space"><path d="m6 83 40-48 38 47Z" fill="#e9b46b" stroke="#615351" stroke-width="2"/><path d="m46 48-15 34h25Z" fill="#765852"/>
+    <path d="M95 77v12" stroke="#795949" stroke-width="5"/><circle cx="95" cy="49" r="27" fill="#fff3cd" stroke="#536776" stroke-width="4"/>
+    <path d="M95 26v4m0 38v4m-23-23h4m38 0h4" stroke="#52617b" stroke-width="3"/></g>
+  <g id="space-part"><path d="m108 31-9 23-17 13 9-23Z" fill="#62539b"/><path d="m108 31-9 23-8-10Z" fill="#e87b67"/></g>
+  <g id="operations"><path d="M20 78h102v8H20Zm11-40h6v40h-6Zm74 0h6v40h-6Z" fill="#866046"/>
+    <path d="m20 39 10-22h81l11 22Z" fill="#d96d62" stroke="#66495a" stroke-width="2"/>
+    <path d="m45 18-7 20h15l5-20Zm31 0 3 20h14l-5-20Z" fill="#ffecbd"/>
+    <g fill="#e8a44d"><circle cx="53" cy="71" r="7"/><circle cx="67" cy="71" r="7"/></g><rect x="79" y="65" width="17" height="12" rx="3" fill="#74b291"/></g>
+  <g id="operations-part"><rect x="36" y="40" width="71" height="22" rx="3" fill="#f5d898" stroke="#76564c" stroke-width="2"/><path d="M40 47h62m-62 7h62" stroke="#b4885c"/></g>
+  <g id="statistics"><path d="m26 86 13-38h55l17 38m-77-9h70" stroke="#81614d" stroke-width="5" fill="none"/><rect x="24" y="25" width="87" height="41" rx="4" fill="#fff5d5" stroke="#62596b" stroke-width="3"/><path d="m18 25 47-13 52 13Z" fill="#88b4aa"/></g>
+  <g id="statistics-part"><path d="M37 58V45h13v13" fill="#68b7a3"/><path d="M56 58V34h13v24" fill="#f5b071"/><path d="M76 58V39h13v19" fill="#ad93ce"/></g>
+  <g id="probability"><path d="m47 87 23-50 24 50Z" fill="#a78474" stroke="#5d5469" stroke-width="2"/><circle cx="70" cy="42" r="33" fill="#ffdc7f" stroke="#605070" stroke-width="3"/><path d="M70 42V9a33 33 0 0 1 33 33Z" fill="#73bcaf"/><path d="M70 42v33a33 33 0 0 1-33-33Z" fill="#e89da4"/></g>
+  <g id="probability-part"><path d="m81 20-7 26-15 14 8-25Z" fill="#544568"/><circle cx="70" cy="42" r="4" fill="#fff7d9"/></g>
+  <g id="gull"><path d="M37 68q18 5 35-5l11-19q9-14 20-3 5 5 2 13l-9 5q-5 23-26 24-14 1-23-8Z" fill="#fffefa" stroke="#52566d" stroke-width="2.5"/><path d="m103 47 17 6-16 2Z" fill="#efa85e"/><path d="m48 68 35-6q-8 15-24 13Z" fill="#b9c9d6"/><path d="M72 83v5h-5m13-6v6h6" stroke="#be8055" stroke-width="3"/><circle cx="99" cy="46" r="2" fill="#303345"/></g>
+</svg>

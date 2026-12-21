@@ -39,7 +39,8 @@ const trails = {
   ]
 };
 const $ = (id) => document.getElementById(id);
-const key = new URLSearchParams(location.search).get('trail');
+const params = new URLSearchParams(location.search);
+const key = params.get('trail');
 if (Object.hasOwn(trails, key)) {
   const [name, strand, description, load] = trails[key];
   const module = await load();
@@ -49,7 +50,8 @@ if (Object.hasOwn(trails, key)) {
 function start(name, strand, description, activities) {
   const progress = activities.map(() => 0);
   const run = practiceRun();
-  let selected = 0,
+  const requested = params.get('activity'), initial = activities.findIndex(([label]) => label === requested);
+  let selected = Math.max(0, initial),
     q,
     counts;
   const navi = setupCompanion(
@@ -64,12 +66,12 @@ function start(name, strand, description, activities) {
   $('title').textContent = name;
   $('strand').textContent = strand;
   $('tagline').textContent = `${strand} trail`;
-  $('description').textContent = description;
+  $('description').textContent = requested && initial < 0 ? `${description} That activity is unavailable; choose a tile below.` : description;
   $('art').setAttribute('href', `park-art.svg#${key}`);
   $('tiles').innerHTML = activities
     .map(
       ([label], i) =>
-        `<label><input type="radio" name="activity" value="${i}" ${i === 0 ? 'checked' : ''}>${esc(label)}</label>`
+        `<label><input type="radio" name="activity" value="${i}" ${i === selected ? 'checked' : ''}>${esc(label)}</label>`
     )
     .join('');
   $('play').hidden = false;

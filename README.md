@@ -1,10 +1,10 @@
 # MathHub
 
-A touch-friendly maths playground. Explore nine topic trails on Navi’s illustrated map without choosing a school year. Tap, hover or focus a trail for a preview. Practice runs in the browser with no accounts or saved student data.
+A touch-friendly maths playground. Explore nine playable landmarks across the waterfront, mountain ridge and village green. Tap, hover or keyboard-focus a landmark to see it react and hear Navi introduce a real activity. The direct trail links remain available without exploring the scene.
 
 **Live:** [Navi’s Maths Quest](https://ashmeet10.github.io/math-hub/)
 
-On the home page, **Choose a trail** jumps to the lessons. The sky and page background follow the device’s local clock: morning from 05:00, afternoon from 12:00, sunset from 17:00 and night from 20:00. No location permission is needed. The home page is also the only place to take a joke break.
+On the home page, **Choose a trail** jumps to the lessons. Phones show one large landmark at a time with previous/next controls; tablets show the three places in each district together. The sky follows the local clock: morning from 05:00, afternoon from 12:00, sunset from 17:00 and night from 20:00. Clouds and water can be paused; reduced-motion mode keeps all discoveries as still states. Returning from a trail brings Navi’s paper glider home without saving progress or answers. Jokes stay on the home page.
 
 **Access:** The GitHub Pages site is public. Anyone with a lesson URL can open it without signing in. To limit access to a class, use a host that checks sign-in and class membership before serving any page or asset, then disable the public Pages deployment.
 

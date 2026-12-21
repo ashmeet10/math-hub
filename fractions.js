@@ -185,4 +185,8 @@ byId('cuts').addEventListener('click', event => {
 });
 skills.addEventListener('change', () => next());
 byId('another').addEventListener('click', () => next(true));
+const initialSkill = new URLSearchParams(location.search).get('skill');
+const initialTile = [...skills.querySelectorAll('input')].find(tile => tile.value === initialSkill);
+if (initialTile) initialTile.checked = true;
 next();
+if (initialSkill && !initialTile) byId('format-hint').prepend('That game is unavailable. Choose a tile above. ');

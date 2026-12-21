@@ -2,12 +2,13 @@ import { shuffle } from './trails/tools.js';
 
 export function setupJokes(button, bubble) {
   const deck = shuffle(jokes);
+  const label = button.querySelector('span');
   let joke = 0, reveal = false;
   function tell() {
     bubble.textContent = deck[joke][reveal ? 1 : 0];
-    button.textContent = reveal ? 'Another maths joke' : 'Tell me the punchline!';
+    label.textContent = reveal ? 'Another maths joke' : 'Tell me the punchline!';
     if (reveal && ++joke === deck.length) {
-      button.textContent = 'All jokes explored!';
+      label.textContent = 'All jokes explored!';
       button.disabled = true;
     }
     reveal = !reveal;

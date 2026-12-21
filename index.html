@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ebf8ff">
-  <meta name="description" content="Explore nine maths trails with Navi, from place value and decimals to strategy puzzles, maps, data and chance.">
+  <meta name="description" content="Explore nine maths trails with Navi. Visit the waterfront, mountain ridge and village green to discover a puzzle.">
   <title>Navi’s Maths Quest · MathHub</title>
   <link rel="icon" href="navi.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="hub.css">
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
   <main class="studio">
@@ -16,96 +16,75 @@
       <span class="brand"><span class="logo" aria-hidden="true">÷</span> MathHub</span>
       <a class="trail-shortcut" href="#trails">Choose a trail ↓</a>
     </header>
-    <section class="welcome">
-      <svg class="park-scene" viewBox="0 0 700 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <g class="sun"><circle cx="445" cy="45" r="25" fill="#ffdd6d"/><circle cx="445" cy="45" r="32" fill="none" stroke="#fff4b1" stroke-width="3"/></g>
-        <g class="night-sky" fill="#fff6c4">
-          <path d="M462 18a26 26 0 1 0 20 38 24 24 0 0 1-20-38Z"/>
-          <path d="m308 13 2 6 6 2-6 2-2 6-2-6-6-2 6-2Zm260 38 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
-          <circle cx="327" cy="57" r="2"/><circle cx="430" cy="11" r="2"/><circle cx="620" cy="31" r="3"/>
-        </g>
-        <use class="landscape" href="park-art.svg#park"/>
-      </svg>
-      <div class="welcome-copy">
+    <section class="welcome" aria-labelledby="world-title">
+      <header class="world-heading">
         <p class="eyebrow" id="day-greeting">Welcome, explorer!</p>
-        <h1>Navi’s Maths Quest</h1>
-        <p class="speech" id="greeting" role="status">Hi, I’m Navi! Give me a high five, then pick a place to play.</p>
-        <div class="joke-stop"><button type="button" class="joke-button" id="joke" aria-controls="punchline">Ask Navi for a joke</button>
-          <p id="punchline" role="status"></p></div>
+        <h1 id="world-title">Navi’s Maths Quest</h1>
+      </header>
+      <div id="explorer" hidden>
+        <div class="districts" role="group" aria-label="Places to explore">
+          <button type="button" data-region="waterfront" aria-pressed="true">Waterfront</button>
+          <button type="button" data-region="ridge" aria-pressed="false">Mountain ridge</button>
+          <button type="button" data-region="green" aria-pressed="false">Village green</button>
+        </div>
+        <div class="panorama" id="panorama" data-region="waterfront">
+          <svg class="scenery" viewBox="0 0 760 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+            <g class="sun"><circle cx="414" cy="38" r="23" fill="#ffdb72"/><circle cx="414" cy="38" r="29" fill="none" stroke="#fff1b1" stroke-width="2"/></g>
+            <g class="night-sky" fill="#fff5c3"><path d="M432 12a24 24 0 1 0 14 38 23 23 0 0 1-14-38Z"/>
+              <path d="m308 13 2 6 6 2-6 2-2 6-2-6-6-2 6-2Zm260 38 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+              <circle cx="345" cy="44" r="2"/><circle cx="469" cy="10" r="2"/><circle cx="250" cy="28" r="2"/></g>
+            <g class="drifting-cloud" fill="#fffaf0"><path d="M180 46q-9-13 6-17 6-15 20-8 9-9 19 3 12-1 14 12 13 9 2 12Z"/><path d="M531 39q-6-9 6-11 7-14 17-5 11-2 14 8 12 3 6 9Z"/></g>
+            <g class="terrain">
+              <g class="shore"><path d="M0 114q109-57 229-8t231-8q133-63 300-5v127H0Z" fill="#85bba5"/>
+                <path d="M0 132q132-28 250-4t240-4q152-17 270 3v93H0Z" fill="#66c6c6"/>
+                <g class="ripples" fill="none" stroke="#c6f4df" stroke-width="3" stroke-linecap="round"><path d="M55 158q19 5 38 0m110 29q22 5 41 0m86-30q26 5 45 0m104 32q26 4 46-1m97-34q18 5 44 0"/></g>
+                <path d="M0 211q116-22 219-5t249-5q164-18 292-2v21H0Z" fill="#edce94"/></g>
+              <g class="ridge"><path d="m0 142 111-88 65 43 94-77 108 85 61-42 103 58 99-84 119 98v85H0Z" fill="#9292ba"/>
+                <path d="m238 47 32-27 31 25-23-6-11 9-11-8Z" fill="#fff5da"/>
+                <path d="M0 144q185-31 359-1t401-23v100H0Z" fill="#86bf9e"/><path d="M0 207q130-35 270-25t267-10 223-9" fill="none" stroke="#eed8a6" stroke-width="13"/></g>
+              <g class="green"><path d="M0 132q140-58 275-15t239-16 246-3v122H0Z" fill="#84b89a"/>
+                <path d="M0 154q171-36 350-10t410-4v80H0Z" fill="#b9d88b"/><path d="M0 197q175-24 362-8t398-20" stroke="#eed5a6" stroke-width="16" fill="none"/>
+                <path d="M0 39q115 26 208-4m347 0q103 24 205-7" stroke="#826779" fill="none"/><path d="m53 47 8 13 10-12m52 1 10 13 8-15m471-7 9 13 11-12m52 0 9 13 9-15" fill="#f3a38b"/></g>
+            </g>
+          </svg>
+          <div class="landmarks" id="landmarks" role="group" aria-label="Explore a landmark"></div>
+          <span class="glider" hidden aria-hidden="true"><svg viewBox="0 0 70 42"><path d="m3 17 64-14-21 34-17-12-10 9-1-12Z" fill="#fff5cb" stroke="#4f5269" stroke-width="2"/><path d="M18 22 67 3 29 25l-10 9" fill="#a4dacc" stroke="#4f5269" stroke-width="2"/></svg></span>
+          <button type="button" id="motion">Pause scenery</button>
+        </div>
+        <div class="scene-pager" role="group" aria-label="Browse this district">
+          <button type="button" id="previous" aria-label="Previous landmark">←</button>
+          <span id="place-count">Place 1 of 3</span>
+          <button type="button" id="following" aria-label="Next landmark">→</button>
+        </div>
       </div>
-      <button id="high-five" type="button" aria-controls="greeting" aria-label="Give Navi a high five">
-        <svg viewBox="0 0 200 200" role="img" aria-label="Navi, a smiling Sikh kid in a blue patka"><use href="navi.svg#portrait"/><use class="navi-hand" href="navi.svg#hand"/></svg>
-        <span>High five!</span>
-      </button>
+      <div class="field-guide">
+        <button id="high-five" type="button" aria-controls="greeting" aria-label="Give Navi a high five">
+          <svg viewBox="0 0 200 200" role="img" aria-label="Navi, a smiling Sikh kid in a blue patka"><use href="navi.svg#portrait"/><use class="navi-hand" href="navi.svg#hand"/></svg>
+          <span>High five!</span>
+        </button>
+        <div class="guide-notes">
+          <strong id="guide-caption">Navi’s field guide</strong>
+          <p id="greeting" role="status">Hi, I’m Navi! Tap a landmark to see what’s inside, or choose a trail below.</p>
+          <div id="invitations" role="group" aria-label="Activities at this landmark"></div>
+        </div>
+      </div>
+      <aside class="joke-stop" aria-label="Optional joke break">
+        <button id="joke" type="button" aria-controls="punchline"><svg viewBox="32 34 92 58" aria-hidden="true"><use href="landmarks.svg#gull"/></svg><span>Ask Navi for a joke</span></button>
+        <p id="punchline" role="status"></p>
+      </aside>
     </section>
     <h2 class="section-title" id="trails" tabindex="-1">Choose your maths trail</h2>
-    <p class="subtitle">Tap a picture for a preview, or open a trail to start playing.</p>
-    <nav class="lessons" aria-label="Math lessons">
-      <article class="lesson">
-        <h3><button class="preview" type="button" aria-controls="bodmas-peek" aria-expanded="false">
-          <svg class="postcard" viewBox="0 0 400 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="park-art.svg#mountains"/></svg>
-          <span class="card-title"><small>Trail 1 · BODMAS</small>Bracket Mountain</span>
-        </button></h3>
-        <a class="lesson-link" href="bodmas.html">Open BODMAS <span aria-hidden="true">→</span></a>
-        <p class="peek" id="bodmas-peek" hidden><img src="navi.svg" alt="" width="44" height="44"><span><b>Navi says</b>In 2 + 3 × 4, which bit goes first? We’ll climb the mountain one move at a time.</span></p>
-      </article>
-      <article class="lesson apricot">
-        <h3><button class="preview" type="button" aria-controls="fraction-peek" aria-expanded="false">
-          <svg class="postcard" viewBox="0 0 400 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="park-art.svg#cove"/></svg>
-          <span class="card-title"><small>Trail 2 · Fraction Studio</small>Fraction Cove</span>
-        </button></h3>
-        <a class="lesson-link" href="fractions.html">Open fractions <span aria-hidden="true">→</span></a>
-        <p class="peek" id="fraction-peek" hidden><img src="navi.svg" alt="" width="44" height="44"><span><b>Navi says</b>Which is longer: half a strip or two thirds? Let’s line up the pieces and see!</span></p>
-      </article>
-      <article class="lesson apricot">
-        <h3><button class="preview" type="button" aria-controls="decimal-peek" aria-expanded="false">
-          <svg class="postcard" viewBox="0 0 400 112" aria-hidden="true"><use href="park-art.svg#decimals"/></svg>
-          <span class="card-title"><small>Trail 3 · Decimals</small>Decimal Docks</span></button></h3>
-        <a class="lesson-link" href="trail.html?trail=decimals">Open decimals <span aria-hidden="true">→</span></a>
-        <p class="peek" id="decimal-peek" hidden><img src="navi.svg" alt="" width="44" height="44"><span><b>Navi says</b>Does a longer decimal always mean more? Line up the places and connect the pieces to percentages.</span></p>
-      </article>
-      <article class="lesson">
-        <h3><button class="preview" type="button" aria-controls="number-peek" aria-expanded="false">
-          <svg class="postcard" viewBox="0 0 400 112" aria-hidden="true"><use href="park-art.svg#numbers"/></svg>
-          <span class="card-title"><small>Trail 4 · Number &amp; place value</small>Number Observatory</span></button></h3>
-        <a class="lesson-link" href="trail.html?trail=numbers">Open numbers <span aria-hidden="true">→</span></a>
-        <p class="peek" id="number-peek" hidden><img src="navi.svg" alt="" width="44" height="44"><span><b>Navi says</b>Zoom from millions down past zero. Can one number be odd, composite and square?</span></p>
-      </article>
-      <article class="lesson apricot">
-        <h3><button class="preview" type="button" aria-controls="ops-peek" aria-expanded="false">
-          <svg class="postcard" viewBox="0 0 400 112" aria-hidden="true"><use href="park-art.svg#operations"/></svg>
-          <span class="card-title"><small>Trail 5 · Four operations</small>Strategy Market</span></button></h3>
-        <a class="lesson-link" href="trail.html?trail=operations">Open operations <span aria-hidden="true">→</span></a>
-        <p class="peek" id="ops-peek" hidden><img src="navi.svg" alt="" width="44" height="44"><span><b>Navi says</b>Does a leftover mean buying one more box, or making one fewer bracelet? Let the story decide!</span></p>
-      </article>
-      <article class="lesson apricot">
-        <h3><button class="preview" type="button" aria-controls="measure-peek" aria-expanded="false">
-          <svg class="postcard" viewBox="0 0 400 112" aria-hidden="true"><use href="park-art.svg#measurement"/></svg>
-          <span class="card-title"><small>Trail 6 · Measurement</small>Workshop Wharf</span></button></h3>
-        <a class="lesson-link" href="trail.html?trail=measurement">Open measurement <span aria-hidden="true">→</span></a>
-        <p class="peek" id="measure-peek" hidden><img src="navi.svg" alt="" width="44" height="44"><span><b>Navi says</b>How much fence fits this garden? Trace its edges, catch the shuttle, or build a turn with me.</span></p>
-      </article>
-      <article class="lesson">
-        <h3><button class="preview" type="button" aria-controls="space-peek" aria-expanded="false">
-          <svg class="postcard" viewBox="0 0 400 112" aria-hidden="true"><use href="park-art.svg#space"/></svg>
-          <span class="card-title"><small>Trail 7 · Space</small>Compass Camp</span></button></h3>
-        <a class="lesson-link" href="trail.html?trail=space">Open space <span aria-hidden="true">→</span></a>
-        <p class="peek" id="space-peek" hidden><img src="navi.svg" alt="" width="44" height="44"><span><b>Navi says</b>Can you spot a solid before its net folds up? Then follow my map across all four quadrants.</span></p>
-      </article>
-      <article class="lesson">
-        <h3><button class="preview" type="button" aria-controls="stats-peek" aria-expanded="false">
-          <svg class="postcard" viewBox="0 0 400 112" aria-hidden="true"><use href="park-art.svg#statistics"/></svg>
-          <span class="card-title"><small>Trail 8 · Statistics</small>Data Lookout</span></button></h3>
-        <a class="lesson-link" href="trail.html?trail=statistics">Open statistics <span aria-hidden="true">→</span></a>
-        <p class="peek" id="stats-peek" hidden><img src="navi.svg" alt="" width="44" height="44"><span><b>Navi says</b>Tap to record bird sightings. What can we discover when we turn counts into pictures?</span></p>
-      </article>
-      <article class="lesson apricot">
-        <h3><button class="preview" type="button" aria-controls="chance-peek" aria-expanded="false">
-          <svg class="postcard" viewBox="0 0 400 112" aria-hidden="true"><use href="park-art.svg#probability"/></svg>
-          <span class="card-title"><small>Trail 9 · Probability</small>Chance Carnival</span></button></h3>
-        <a class="lesson-link" href="trail.html?trail=probability">Open probability <span aria-hidden="true">→</span></a>
-        <p class="peek" id="chance-peek" hidden><img src="navi.svg" alt="" width="44" height="44"><span><b>Navi says</b>Will you pull a star or a moon? Count the possibilities before you make a prediction.</span></p>
-      </article>
+    <p class="subtitle">Know where you want to go? Jump straight in.</p>
+    <nav class="direct-trails" aria-label="All maths trails">
+      <a class="lesson-link" data-place="bodmas" aria-label="Open BODMAS" href="bodmas.html">BODMAS</a>
+      <a class="lesson-link" data-place="fractions" aria-label="Open fractions" href="fractions.html">Fractions</a>
+      <a class="lesson-link" data-place="decimals" aria-label="Open decimals" href="trail.html?trail=decimals">Decimals</a>
+      <a class="lesson-link" data-place="numbers" aria-label="Open numbers" href="trail.html?trail=numbers">Number &amp; place value</a>
+      <a class="lesson-link" data-place="operations" aria-label="Open operations" href="trail.html?trail=operations">Four operations</a>
+      <a class="lesson-link" data-place="measurement" aria-label="Open measurement" href="trail.html?trail=measurement">Measurement</a>
+      <a class="lesson-link" data-place="space" aria-label="Open space" href="trail.html?trail=space">Space</a>
+      <a class="lesson-link" data-place="statistics" aria-label="Open statistics" href="trail.html?trail=statistics">Statistics</a>
+      <a class="lesson-link" data-place="probability" aria-label="Open probability" href="trail.html?trail=probability">Probability</a>
     </nav>
   </main>
   <script src="home.js" type="module"></script>

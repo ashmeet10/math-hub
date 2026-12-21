@@ -30,25 +30,74 @@ test('Navi high-fives and previews lessons with a mouse, keyboard or touch; both
   const setup = await page.locator('#punchline').innerText();
   await page.getByRole('button', { name: 'Tell me the punchline!' }).click();
   assert.notEqual(await page.locator('#punchline').innerText(), setup);
-  const previews = page.locator('.preview');
-  await page.getByRole('link', { name: 'Open BODMAS' }).hover();
-  assert.ok(await page.locator('#bodmas-peek').isVisible());
-  await previews.nth(1).focus();
-  assert.ok(await page.locator('#fraction-peek').isVisible());
+  const boat = page.getByRole('button', { name: 'Fraction Cove' });
+  await boat.hover();
+  assert.match(await page.locator('#greeting').innerText(), /sail is open/);
+  await boat.focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await page.locator('#invitations a').first().evaluate(el => el === document.activeElement), true);
   await page.keyboard.press('Escape');
-  assert.equal(await page.locator('#fraction-peek').isVisible(), false);
+  assert.equal(await boat.getAttribute('aria-pressed'), 'false');
+  assert.equal(await page.locator('#invitations a').count(), 0);
   const tablet = await browser.newPage(devices['iPad Mini']);
   t.after(() => tablet.context().close());
   await tablet.goto(hub);
-  for (const [i, title] of ['BODMAS Practice', 'Fraction Studio'].entries()) {
-    await tablet.locator('.preview').nth(i).tap();
-    assert.ok(await tablet.locator('.peek').nth(i).isVisible());
-    await tablet.locator('.lesson-link').nth(i).tap();
-    await tablet.waitForURL(new URL(i ? 'fractions.html' : 'bodmas.html', hub).href);
+  for (const [area, place, activity, path, title] of [
+    ['Mountain ridge', 'Bracket Mountain', 'Start the BODMAS climb', 'bodmas.html', 'BODMAS Practice'],
+    ['Waterfront', 'Fraction Cove', 'Find the bigger share', 'fractions.html?skill=bigger', 'Fraction Studio']
+  ]) {
+    await tablet.getByRole('button', {name:area}).tap();
+    await tablet.getByRole('button', {name:place}).tap();
+    await tablet.getByRole('link', {name:activity}).tap();
+    await tablet.waitForURL(new URL(path, hub).href);
     assert.equal(await tablet.locator('h1').innerText(), title);
+    if (title === 'Fraction Studio') assert.ok(await tablet.locator('input[value=bigger]').isChecked());
     await tablet.getByRole('link', { name: 'MathHub home' }).tap();
-    await tablet.locator('.welcome').waitFor();
+    await tablet.locator('.glider').waitFor();
+    assert.ok((await tablet.locator('#greeting').innerText()).includes(`back from ${place}`));
   }
+});
+
+test('All nine landmarks have real activities; the small-screen scene reframes and respects reduced motion', async t => {
+  const context = await browser.newContext({ ...devices['iPhone 13'], reducedMotion:'reduce' });
+  t.after(() => context.close());
+  const page = await context.newPage();
+  await page.setViewportSize({width:320,height:680});
+  await page.goto(hub);
+  const visited = new Set();
+  for (const region of ['Waterfront','Mountain ridge','Village green']) {
+    await page.getByRole('button',{name:region}).tap();
+    for (let i=0;i<3;i++) {
+      const landmark=page.locator('.landmark:visible');
+      assert.equal(await landmark.count(),1);
+      visited.add(await landmark.getAttribute('data-place'));
+      await landmark.tap();
+      assert.equal(await landmark.getAttribute('aria-pressed'),'true');
+      assert.equal(await landmark.locator('.part').evaluate(el=>getComputedStyle(el).transitionDuration),'0s');
+      const urls=await page.locator('#invitations a').evaluateAll(nodes=>nodes.map(el=>el.href));
+      assert.ok(urls.length);
+      for (const url of urls) {
+        const lesson=await page.context().newPage();
+        try {
+          await lesson.goto(url);
+          const target=new URL(url);
+          if(target.searchParams.has('skill')) assert.equal(await lesson.locator('[name=skill]:checked').inputValue(),target.searchParams.get('skill'));
+          else if(target.searchParams.has('activity')) assert.equal(await lesson.locator('#tiles label:has(:checked)').innerText(),target.searchParams.get('activity'));
+          else await lesson.locator('#question').waitFor();
+        } finally { await lesson.close(); }
+      }
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
+      await page.getByRole('button',{name:'Next landmark'}).tap();
+    }
+  }
+  assert.equal(visited.size,9);
+  assert.equal(await page.locator('.drifting-cloud').evaluate(el=>getComputedStyle(el).animationName),'none');
+  assert.equal(await page.locator('#motion').isVisible(),false);
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.getByRole('button',{name:'Pause scenery'}).tap();
+  assert.equal(await page.locator('.drifting-cloud').evaluate(el=>getComputedStyle(el).animationName),'none');
+  await page.getByRole('button',{name:'Resume scenery'}).tap();
+  assert.notEqual(await page.locator('.drifting-cloud').evaluate(el=>getComputedStyle(el).animationName),'none');
 });
 
 test('Fraction generators and equivalent answers agree with integer arithmetic', async t => {
