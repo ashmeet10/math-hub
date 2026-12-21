@@ -65,6 +65,23 @@
     <path d="M172 58v38a38 38 0 0 1-38-38Z" fill="#e69ba2"/><path d="m180 44-5 19-9 8Z" fill="#3c3a62"/>
     <g transform="rotate(10 246 66)"><rect x="223" y="43" width="46" height="46" rx="8" fill="#fffdfa" stroke="#665173" stroke-width="2"/><g fill="#68587c"><circle cx="234" cy="54" r="4"/><circle cx="246" cy="66" r="4"/><circle cx="258" cy="78" r="4"/></g></g>
   </symbol>
+  <symbol id="decimals" viewBox="0 0 400 112">
+    <path d="M0 0h400v112H0z" fill="#c6edf5"/><path d="M0 77q65-12 118 0t130 0t152 0v35H0z" fill="#63c6c6"/>
+    <path d="M63 47h226v13H63zm14 13h8v36h-8zm84 0h8v37h-8zm99 0h8v36h-8z" fill="#956d57"/>
+    <g fill="#ffda80" stroke="#67534d" stroke-width="2"><rect x="95" y="19" width="31" height="27" rx="3"/><rect x="131" y="19" width="31" height="27" rx="3"/><rect x="183" y="19" width="31" height="27" rx="3"/></g>
+    <circle cx="173" cy="42" r="4" fill="#513e6c"/><use href="#cloud" transform="translate(277 15) scale(.8)"/>
+  </symbol>
+  <symbol id="numbers" viewBox="0 0 400 112">
+    <path d="M0 0h400v112H0z" fill="#484879"/><path d="M0 93q85-27 192-3t208-12v34H0z" fill="#9dc2ab"/>
+    <g stroke="#323855" stroke-width="5" fill="#edc16e"><path d="m174 73 37-30 14 17-38 30zm29-36 33-20 18 23-31 25Z"/><path d="m190 78-12 27m12-27 14 27"/></g>
+    <use href="#spark" x="66" y="26"/><use href="#spark" x="291" y="19"/><use href="#spark" x="127" y="49"/>
+  </symbol>
+  <symbol id="operations" viewBox="0 0 400 112">
+    <path d="M0 0h400v112H0z" fill="#ffedce"/><path d="M0 93q96-18 205 0t195-5v24H0z" fill="#cce4a8"/>
+    <path d="M123 39h153v61H123z" fill="#d49964"/><path d="M133 45h133v36H133z" fill="#fff6d8"/><path d="m114 44 14-26h142l15 26Z" fill="#d95e59"/>
+    <path d="m144 18-9 26h22l6-26zm46 0-3 26h24l-3-26zm49 0 5 26h22l-9-26z" fill="#fff8d5"/>
+    <g fill="#80b789"><circle cx="158" cy="73" r="8"/><circle cx="178" cy="73" r="8"/></g><path d="M217 65h35v15h-35Z" fill="#f3bf5e"/>
+  </symbol>
   <symbol id="pizza" viewBox="0 0 48 48" stroke="#573c43" stroke-width="2" stroke-linejoin="round">
     <path d="M22 23 39 15A19 19 0 1 0 40 29Z" fill="#ffbf64"/>
     <path d="M22 23 36 17A16 16 0 1 0 37 28Z" fill="#ffe185" stroke="none"/>

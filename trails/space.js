@@ -407,5 +407,26 @@ export const space = [
   ['Move a point', moves],
   ['Mirror & turn', symmetry],
   ['Park grid references', map],
-  ['Four-quadrant explorer', coords]
+  ['Four-quadrant explorer', coords],
+  [
+    'Undo a map move',
+    () => {
+      const x = point(),
+        y = point(),
+        dx = x > 0 ? -2 : 2,
+        dy = y > 0 ? -1 : 1;
+      return {
+        ...number(
+          `The marker shows the finish. Navi moved 2 cells ${dx > 0 ? 'east' : 'west'} and 1 cell ${dy > 0 ? 'north' : 'south'}. Where did Navi start?`,
+          [x, y],
+          '',
+          'Undo each move in the opposite direction.',
+          `From ${pair(x + dx, y + dy)}, undo the vertical and horizontal moves to reach ${pair(x, y)}.`,
+          plane(x + dx, y + dy)
+        ),
+        kind: 'pair',
+        step: `Start at the marked finish. Move 1 cell ${dy > 0 ? 'south' : 'north'} first. Now reverse the sideways move.`
+      };
+    }
+  ]
 ];

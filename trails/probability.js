@@ -101,5 +101,30 @@ export const probability = [
   ['Chance words', likelihood],
   ['Build a sample space', sample],
   ['Fair or uneven?', compareEvents],
-  ['Chance scale', scale]
+  ['Chance scale', scale],
+  [
+    'After the first draw',
+    (i) => {
+      const stars = rand(2, 7),
+        moons = rand(2, 7),
+        starFirst = i % 2 === 0;
+      const favourable = stars - Number(starFirst),
+        total = stars + moons - 1;
+      return {
+        ...number(
+          `Navi takes one ${starFirst ? 'star' : 'moon'} from the pictured bag and keeps it. What fraction of the remaining tokens are stars?`,
+          favourable / total,
+          '',
+          'Without replacement means the first token stays out. Recount the total AND the stars.',
+          `${total} tokens remain. ${favourable} are stars, so the new chance is ${favourable}/${total}.`,
+          bagPicture(stars, moons)
+        ),
+        kind: 'fraction',
+        fractionLabel: `${favourable}/${total}`,
+        favourable,
+        total,
+        step: `Cross out one ${starFirst ? 'star' : 'moon'}. The bottom number is now ${total}. Did the top number change?`
+      };
+    }
+  ]
 ];

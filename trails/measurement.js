@@ -326,5 +326,25 @@ export const measurement = [
   ['Shuttle timetable', journey],
   ['Calendar camp', calendar],
   ['Angle detective', angles],
-  ['Build an angle', construct]
+  ['Build an angle', construct],
+  [
+    'Fence order challenge',
+    () => {
+      const w = rand(7, 18),
+        h = rand(3, 8),
+        gate = rand(1, 3),
+        roll = rand(4, 9),
+        length = 2 * (w + h) - gate;
+      return {
+        ...number(
+          `A ${w} m by ${h} m garden needs a fence, except for a ${gate} m gate. Rolls are ${roll} m long and can be cut. How many whole rolls must Navi buy?`,
+          Math.ceil(length / roll),
+          'rolls',
+          'Find the boundary length, leave out the gate, then think about the last part-roll.',
+          `The fence needs ${length} m. ${Math.ceil(length / roll) - 1} rolls are too short; ${Math.ceil(length / roll)} rolls supply ${Math.ceil(length / roll) * roll} m.`
+        ),
+        step: `Two lengths and two widths make ${2 * (w + h)} m. Take away the ${gate} m opening before dividing.`
+      };
+    }
+  ]
 ];

@@ -1,5 +1,6 @@
 import { cheer, setupClue, setupJokes } from './navi.js';
 import { createCelebration } from './celebration.js';
+import { practiceRun } from './practice-run.js';
 
 (() => {
   'use strict';
@@ -11,7 +12,6 @@ import { createCelebration } from './celebration.js';
   const MAX_INTERMEDIATE = 999;  // keep arithmetic friendly
   const MAX_ANSWER = 200;
   const ORDER_CHANCE = 0.16;
-  const SEEN_LIMIT = 2000;       // bounded in-memory uniqueness window
   const NEXT_DELAY_OK = 1850;
 
   const PREC = { '+': 1, '−': 1, '×': 2, '÷': 2 };
@@ -82,32 +82,20 @@ import { createCelebration } from './celebration.js';
     return f;
   }
 
-  // Bounded insertion-ordered set: oldest entries evicted first.
-  const seen = new Set();
-  function remember(key) {
-    seen.add(key);
-    if (seen.size > SEEN_LIMIT) seen.delete(seen.values().next().value);
-  }
+  const run = practiceRun();
 
   function generate() {
-    for (let i = 0; i < 500; i++) {
+    for (let i = 0; i < 500 && !run.full; i++) {
       const tree = build(rand(MIN_TERMS, MAX_TERMS));
       const ans = evaluate(tree);
       if (Number.isNaN(ans) || ans > MAX_ANSWER) continue;
       const text = render(tree, null, false);
-      if (seen.has(text)) continue;
       const f = features(tree, {});
       // Must actually test BODMAS: mixed precedence, brackets or orders.
       if (!((f[1] && f[2]) || f.br || f.order)) continue;
-      remember(text);
-      return { tree, text, ans };
+      if (run.accept(text)) return { tree, text, ans };
     }
-    // Practically unreachable; procedural fallback that is still unique.
-    const a = rand(2, 9), b = rand(2, 9), c = rand(10, 99) + seen.size;
-    const tree = { op: '+', l: { v: c }, r: { op: '×', l: { v: a }, r: { v: b } } };
-    const text = render(tree, null, false);
-    remember(text);
-    return { tree, text, ans: c + a * b };
+    return null;
   }
 
   // ---------- Worked solution ----------
@@ -171,6 +159,9 @@ import { createCelebration } from './celebration.js';
     const hint = node.order?.root ? `Which number used as ${node.order.degree} equal factors makes ${node.v ** node.order.degree}?` :
       node.order ? `Use ${node.v} as a factor ${node.order.degree} times.` : 'What does that little bit make?';
     return `${depth ? 'Peek inside the brackets. ' : ''}Try ${part} first. ${hint}`;
+  }, () => {
+    const first = solutionSteps(current.tree)[0];
+    return `${first.label}: ${first.calculation}. ${first.remaining ? `Now try ${first.remaining}.` : ''}`;
   });
   setupJokes($('joke'), $('punchline'));
 
@@ -185,6 +176,13 @@ import { createCelebration } from './celebration.js';
     resetClue();
     card.classList.remove('correct', 'wrong');
     celebration.reset();
+    if (!current) {
+      locked = true;
+      form.hidden = review.hidden = true;
+      feedback.textContent = '';
+      qEl.textContent = 'No fresh climb in this run. Choose another trail on the MathHub map!';
+      return;
+    }
     qEl.textContent = current.text + ' = ?';
     $('round').textContent = String(1 + score.correct + score.wrong).padStart(2, '0');
     feedback.textContent = '';

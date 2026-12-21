@@ -1,8 +1,27 @@
 import { angleDrawing, esc, table } from './tools.js';
-import { setupClue, cheer } from '../navi.js';
+import { setupClue, setupJokes, cheer } from '../navi.js';
+import { practiceRun, puzzleKey } from '../practice-run.js';
 import { createCelebration } from '../celebration.js';
 
 const trails = {
+  decimals: [
+    'Decimal Docks',
+    'Decimals',
+    'Line up the places, compare parts and uncover the whole.',
+    () => import('./decimals.js')
+  ],
+  numbers: [
+    'Number Observatory',
+    'Numbers',
+    'Explore place value, negative jumps and number properties.',
+    () => import('./numbers.js')
+  ],
+  operations: [
+    'Strategy Market',
+    'Operations',
+    'Choose a strategy, share leftovers and plan a purchase.',
+    () => import('./operations.js')
+  ],
   measurement: ['Workshop Wharf', 'Measurement', 'Measure, build and tell the time.', () => import('./measurement.js')],
   space: ['Compass Camp', 'Space', 'Fold a net, move a point and explore the map.', () => import('./space.js')],
   statistics: [
@@ -28,10 +47,17 @@ if (Object.hasOwn(trails, key)) {
 
 function start(name, strand, description, activities) {
   const progress = activities.map(() => 0);
+  const run = practiceRun();
   let selected = 0,
     q,
     counts;
-  const resetClue = setupClue(() => q.hint),
+  const resetClue = setupClue(
+      () => q.hint,
+      () =>
+        q.collect
+          ? `So far you have recorded ${counts.reduce((a, b) => a + b, 0)} sightings. Find the ${q.collect.labels[q.collect.target]} row and read its count when your survey is complete.`
+          : q.step || q.why
+    ),
     celebration = createCelebration($('confetti'));
   document.title = `${name} · MathHub`;
   $('title').textContent = name;
@@ -46,6 +72,8 @@ function start(name, strand, description, activities) {
     )
     .join('');
   $('play').hidden = false;
+  setupJokes($('joke'), $('punchline'));
+  $('mountain-link').hidden = key !== 'operations';
 
   function showSurvey() {
     const { labels, n, target } = q.collect,
@@ -67,9 +95,24 @@ function start(name, strand, description, activities) {
   }
   function next(focus = false) {
     const [label, generate] = activities[selected];
-    q = generate(progress[selected]++);
+    q = null;
+    for (let attempt = 0; attempt < 72 && !run.full; attempt++) {
+      const candidate = generate(progress[selected]++);
+      if (run.accept(puzzleKey(candidate))) {
+        q = candidate;
+        break;
+      }
+    }
     $('review').querySelector('.answer-diagram')?.remove();
     $('game').textContent = label;
+    if (!q) {
+      $('prompt').textContent = 'No fresh puzzle found in this activity. Pick another tile or visit the play map!';
+      $('visual').replaceChildren();
+      $('survey').replaceChildren();
+      $('answer-form').hidden = $('clue-box').hidden = $('review').hidden = true;
+      if (focus) $('prompt').focus();
+      return;
+    }
     $('prompt').textContent = q.prompt;
     $('visual').innerHTML = q.visual || '';
     $('survey').replaceChildren();
@@ -92,7 +135,7 @@ function start(name, strand, description, activities) {
     if (q.kind === 'choice' || q.kind === 'multi') {
       const multi = q.kind === 'multi';
       $('inputs').innerHTML =
-        `<fieldset class="answer-options"><legend>${multi ? 'Choose all possible outcomes' : 'Pick one answer'}</legend>${q.options.map((o, i) => `<label><input type="${multi ? 'checkbox' : 'radio'}" name="pick" value="${i}">${esc(o)}</label>`).join('')}</fieldset>`;
+        `<fieldset class="answer-options"><legend>${multi ? 'Choose every answer that fits' : 'Pick one answer'}</legend>${q.options.map((o, i) => `<label><input type="${multi ? 'checkbox' : 'radio'}" name="pick" value="${i}">${esc(o)}</label>`).join('')}</fieldset>`;
     } else {
       let html;
       if (q.kind === 'angle') {
@@ -100,11 +143,16 @@ function start(name, strand, description, activities) {
         html =
           '<label>Turn the ray · <output id="degrees" for="turn">0°</output><input id="turn" type="range" min="0" max="360" step="5" value="0"></label>';
       } else if (q.kind === 'pair')
-        html = numericField('x', 'x coordinate (across)', 'text') + numericField('y', 'y coordinate (up/down)', 'text');
+        html =
+          numericField('x', q.labels?.[0] || 'x coordinate (across)', 'text') +
+          numericField('y', q.labels?.[1] || 'y coordinate (up/down)', 'text');
       else if (q.kind === 'fraction')
         html =
           numericField('top', 'Top · numerator', 'numeric') + numericField('bottom', 'Bottom · denominator', 'numeric');
-      else html = numericField('quantity', q.unit ? `Your answer (${q.unit})` : 'Your answer');
+      else {
+        html = numericField('quantity', q.unit ? `Your answer (${q.unit})` : 'Your answer');
+        if (q.signed) html += '<button type="button" id="sign" aria-controls="quantity">Change sign (+/−)</button>';
+      }
       $('inputs').innerHTML = `<div class="entry">${html}</div>`;
     }
     if (focus) $('prompt').focus();
@@ -118,6 +166,13 @@ function start(name, strand, description, activities) {
     if (!b || b.disabled) return;
     counts[Number(b.dataset.bird)]++;
     showSurvey();
+  });
+  $('inputs').addEventListener('click', (e) => {
+    if (e.target.id !== 'sign') return;
+    const field = $('quantity');
+    field.value = field.value.startsWith('-') ? field.value.slice(1) : '-' + field.value.replace(/^\+/, '');
+    $('error').textContent = '';
+    field.focus();
   });
   $('answer-form').addEventListener('input', (e) => {
     $('error').textContent = '';
@@ -149,7 +204,10 @@ function start(name, strand, description, activities) {
       submitted = picks.join(', ');
     } else {
       const inputs = [...$('inputs').querySelectorAll('input')],
-        values = inputs.map((el) => el.value.trim().replace('−', '-'));
+        values = inputs.map((el) => {
+          const v = el.value.trim().replace('−', '-');
+          return /^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(v) ? v.replaceAll(',', '') : v;
+        });
       const invalid = values.findIndex((v) =>
         q.kind === 'fraction' ? !/^\d+$/.test(v) : !/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(v)
       );

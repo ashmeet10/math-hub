@@ -24,6 +24,7 @@
     </div>
     <div id="play" hidden>
       <fieldset class="skills" id="activities"><legend>Pick an activity</legend><div class="activity-grid" id="tiles"></div></fieldset>
+      <p id="mountain-link" hidden>For brackets, powers and order of operations, visit <a href="bodmas.html">Bracket Mountain</a>.</p>
       <section class="sheet" aria-label="Practice puzzle">
         <div class="board"><p class="sheet-label" id="game"></p><h2 class="puzzle" id="prompt" tabindex="-1"></h2></div>
         <div class="paper">
@@ -51,6 +52,8 @@
             <p id="comparison"></p><p id="why"></p>
             <button id="next" type="button">Next puzzle →</button>
           </section>
+          <div class="joke-stop"><button type="button" class="joke-button" id="joke" aria-controls="punchline">Ask Navi for a joke</button>
+            <p id="punchline" role="status"></p></div>
         </div>
       </section>
     </div>

@@ -59,13 +59,14 @@ test('Fraction generators and equivalent answers agree with integer arithmetic',
     const { createPractice, format } = await import('./fraction-math.js');
     const next = createPractice();
     for (const mode of ['add', 'subtract', 'add-mixed', 'subtract-mixed', 'bigger', 'smaller']) {
-      const recent = [];
+      const seen = new Set();
       for (let i = 0; i < 500; i++) {
-        const { a, b, d, left, right, answer } = next(mode);
-        const key = `${format(a)}:${format(b)}`;
-        if (recent.includes(key)) throw Error('Repeated ' + key);
-        recent.push(key);
-        if (recent.length > 8) recent.shift();
+        const q = next(mode);
+        if (!q) break;
+        const { a, b, d, left, right, answer } = q;
+        const key = [format(a),format(b)].sort().join(':');
+        if (seen.has(key)) throw Error('Repeated ' + key);
+        seen.add(key);
         if ((a.n >= a.d) !== mode.endsWith('mixed') || (b.n >= b.d) !== mode.endsWith('mixed')) throw Error('Wrong operand type');
         if (d > 12 || !Number.isInteger(left) || !Number.isInteger(right) ||
             left * a.d !== a.n * d || right * b.d !== b.n * d) throw Error('Invalid common pieces');
@@ -73,6 +74,8 @@ test('Fraction generators and equivalent answers agree with integer arithmetic',
           mode.startsWith('add') ? left + right : left - right;
         if (expected < 0 || answer.n * d !== expected * answer.d) throw Error('Wrong answer: ' + key);
       }
+      if(seen.size<50) throw Error(`Too few puzzles in ${mode}`);
+      if (seen.size<500 && next(mode)!==null) throw Error('Exhausted activity replayed');
     }
   });
 });
@@ -250,10 +253,12 @@ test('Generated powers and exact roots agree with the displayed workings', async
   await page.goto(url);
   await page.waitForFunction(() => document.getElementById('question').textContent !== '');
   const seen = await page.evaluate(() => {
-    const found = new Set();
-    for (let i = 0; i < 250; i++) {
+    const found = new Set(), shown = new Set();
+    for (let i = 0; i < 2200; i++) {
       const read = id => document.getElementById(id);
       const text = read('question').textContent, expected = window.testAnswer(text);
+      if (shown.has(text)) throw Error('Repeated climb: ' + text);
+      shown.add(text);
       read('answer').value = '99999';
       read('form').requestSubmit();
       if (!Number.isInteger(expected) || expected < 0 || expected > 200 ||
@@ -371,7 +376,7 @@ for (const device of ['iPad Mini', 'iPhone 13']) {
         }
       }, count);
     }
-    await rounds(3000); // Fill the generator's bounded history before measuring growth.
+    await rounds(3000);
     const baseline = await sample();
     for (let batch = 1; batch <= 3; batch++) {
       await rounds(1000);

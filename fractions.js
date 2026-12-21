@@ -15,6 +15,9 @@ const resetClue = setupClue(() => {
   const move = comparison ? `Which strip has ${op === 'bigger' ? 'more' : 'fewer'} filled boxes?` :
     op === 'add' ? 'Join the filled pieces from both strips.' : 'Start with the first strip. Cross out the second amount.';
   return `Picture ${format(a)} and ${format(b)}. Cut each whole into ${d} equal boxes. ${move}`;
+}, () => {
+  const { a, d, left } = current;
+  return `Start with ${format(a)}. Each whole is ${d} little boxes, so the first strip fills ${left} boxes. Now count the other strip in boxes of the same size.`;
 });
 
 function typeset(value) {
@@ -39,15 +42,22 @@ function next(focus = false) {
   byId('game-name').textContent = `${label.querySelector('strong').textContent} · ${label.querySelector('small').textContent}`;
   resetClue();
   byId('clue-box').hidden = false;
-  const { a, b, op, comparison } = current;
   byId('models').replaceChildren();
   review.hidden = true;
-  form.hidden = comparison;
-  choices.hidden = !comparison;
   clearError();
   form.reset();
   review.classList.remove('win');
   celebration.reset();
+  if (!current) {
+    form.hidden = choices.hidden = byId('clue-box').hidden = true;
+    byId('question').removeAttribute('aria-label');
+    byId('question').textContent = 'You’ve tried every puzzle in this game. Pick another tile!';
+    if (focus) byId('question').focus();
+    return;
+  }
+  const { a, b, op, comparison } = current;
+  form.hidden = comparison;
+  choices.hidden = !comparison;
   byId('format-hint').textContent = skill.value.endsWith('-mixed') ?
     'Got whole strips and a piece left over? Put the wholes on the left and the fraction on the right.' :
     'Use the top and bottom for a fraction. Add a whole number only if you need one.';

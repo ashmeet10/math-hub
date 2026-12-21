@@ -25,7 +25,7 @@ async function visit(t, trail, device = 'iPad Mini') {
   return page;
 }
 
-for (const trail of ['measurement', 'space', 'statistics', 'probability']) {
+for (const trail of ['decimals', 'numbers', 'operations', 'measurement', 'space', 'statistics', 'probability']) {
   test(`Map → ${trail}: every activity opens, has a clue and fits a narrow phone`, async (t) => {
     const page = await visit(t, trail, 'iPhone 13');
     const tiles = page.locator('#tiles input');
@@ -40,7 +40,7 @@ for (const trail of ['measurement', 'space', 'statistics', 'probability']) {
     }
     await page.getByRole('link', { name: 'MathHub home' }).tap();
     await page.locator('.welcome').waitFor();
-    assert.equal(await page.locator('.lesson-link').count(), 6);
+    assert.equal(await page.locator('.lesson-link').count(), 9);
   });
 }
 
@@ -55,7 +55,18 @@ test('Generated maths agrees with garden diagrams, timetables, plotted points, t
     const { space } = await import('./trails/space.js');
     const { statistics } = await import('./trails/statistics.js');
     const { probability } = await import('./trails/probability.js');
-    for (const [label, gen] of [...measurement, ...space, ...statistics, ...probability]) {
+    const { decimals } = await import('./trails/decimals.js');
+    const { numbers } = await import('./trails/numbers.js');
+    const { operations } = await import('./trails/operations.js');
+    for (const [label, gen] of [
+      ...measurement,
+      ...space,
+      ...statistics,
+      ...probability,
+      ...decimals,
+      ...numbers,
+      ...operations
+    ]) {
       for (let i = 0; i < 48; i++) {
         const q = gen(i),
           doc = parse(q.visual || '');
@@ -67,6 +78,39 @@ test('Generated maths agrees with garden diagrams, timetables, plotted points, t
             label
           );
         if (q.kind === 'number') check(Number.isFinite(q.answer), label);
+        if (q.kind === 'multi') check(q.answer.length > 0 && q.answer.every((a) => q.options.includes(a)), label);
+        if (label === 'Four decimal operations') {
+          const [, x, op, y] = q.prompt.match(/([\d.]+) ([+×÷−]) (\d+(?:\.\d+)?)/);
+          const a = Number(x),
+            b = Number(y);
+          const expected = { '+': a + b, '−': a - b, '×': a * b, '÷': a / b }[op];
+          check(Math.abs(expected - q.answer) < 1e-10, q.prompt);
+        }
+        if (label === 'What about the remainder?') {
+          const [total, each] = q.prompt.match(/\d+/g).map(Number);
+          if (q.kind === 'pair') check(q.answer[0] * each + q.answer[1] === total && q.answer[1] < each, q.prompt);
+          else
+            check(q.answer === (q.unit === 'minibuses' ? Math.ceil(total / each) : Math.floor(total / each)), q.prompt);
+        }
+        if (label === 'Fraction, decimal & percent') {
+          const matches = q.prompt.match(/\d+(?:\/\d+|%)?/g);
+          const value = (s) =>
+            s.includes('/') ? s.split('/').reduce((n, d) => n / d) : s.includes('%') ? parseInt(s) / 100 : Number(s);
+          const [a, b] = matches.map(value);
+          const expected = q.prompt.startsWith('What decimal') ? a : q.prompt.startsWith('The club') ? a * b : b / a;
+          check(Math.abs(q.answer - expected) < 1e-9, q.prompt);
+        }
+        if (label === 'Market money missions') {
+          const amounts = q.prompt.match(/\d+(?:\.\d+)?/g).map(Number);
+          let expected;
+          if (q.prompt.includes('change')) expected = amounts[0] - amounts[1] * amounts[2];
+          else if (q.prompt.includes('discount')) expected = amounts[0] * (1 - amounts[1] / 100) * amounts[2];
+          else {
+            const prices = [...doc.querySelectorAll('td')].map((e) => Number(e.textContent.replace('$', '')) || 0);
+            expected = Math.abs(amounts[0] * (prices[0] - prices[2]) + prices[1]);
+          }
+          check(Math.abs(expected - q.answer) < 1e-9, q.prompt);
+        }
         if (label === 'Garden area & fence') {
           const pts = doc
             .querySelector('polygon')
@@ -159,6 +203,73 @@ test('Generated maths agrees with garden diagrams, timetables, plotted points, t
       }
     }
   });
+});
+
+test('Fresh-puzzle guard ends a finite net activity and remembers it across tile changes', async (t) => {
+  const page = await visit(t, 'space');
+  await page.getByRole('radio', { name: 'Fold a net' }).check();
+  const seen = new Set();
+  for (let i = 0; i < 4; i++) {
+    const net = await page.locator('#visual svg').getAttribute('aria-label');
+    assert.ok(!seen.has(net));
+    seen.add(net);
+    await page.locator('#inputs input').first().check();
+    await page.locator('#check').tap();
+    await page.locator('#next').tap();
+  }
+  assert.match(await page.locator('#prompt').innerText(), /No fresh puzzle/);
+  assert.equal(await page.locator('#check').isVisible(), false);
+  await page.getByRole('radio', { name: 'Move a point' }).check();
+  await page.getByRole('radio', { name: 'Fold a net' }).check();
+  assert.match(await page.locator('#prompt').innerText(), /No fresh puzzle/);
+});
+
+test('Remainder working does not grade the answer; all joke setups and punchlines are distinct', async (t) => {
+  const page = await visit(t, 'operations');
+  await page.getByRole('radio', { name: 'What about the remainder?' }).check();
+  const [total, each] = (await page.locator('#prompt').innerText()).match(/\d+/g).map(Number);
+  await page.locator('#ask-navi').tap();
+  const first = await page.locator('#navi-clue').innerText();
+  await page.getByRole('button', { name: 'Still stuck? Show me a step' }).tap();
+  assert.notEqual(await page.locator('#navi-clue').innerText(), first);
+  assert.equal(await page.locator('#review').isVisible(), false);
+  await page.getByLabel('Whole groups (quotient)').fill(String(Math.floor(total / each)));
+  await page.getByLabel('Left over (remainder)').fill(String(total % each));
+  await page.locator('#check').tap();
+  assert.match(await page.locator('#outcome').innerText(), /^Correct/);
+  const counts = await page.evaluate(() => {
+    const button = document.getElementById('joke'),
+      out = document.getElementById('punchline');
+    const setups = new Set(),
+      ends = new Set();
+    let turns = 0;
+    while (!button.disabled && turns < 100) {
+      button.click();
+      setups.add(out.textContent);
+      button.click();
+      ends.add(out.textContent);
+      turns++;
+    }
+    return [turns, setups.size, ends.size, button.disabled];
+  });
+  assert.ok(counts[0] >= 50 && counts[3]);
+  assert.equal(counts[0], counts[1]);
+  assert.equal(counts[0], counts[2]);
+});
+
+test('A learner can enter a negative jump on a phone without a minus key', async (t) => {
+  const page = await visit(t, 'numbers', 'iPhone 13');
+  await page.getByRole('radio', { name: 'Signed number lines' }).tap();
+  const line = page.locator('#visual svg');
+  const [start, end, jumps] = (await line.getAttribute('aria-label')).match(/-?\d+/g).map(Number);
+  const value = start + ((end - start) * jumps) / 8;
+  await page.locator('#quantity').fill(String(Math.abs(value)));
+  const sign = page.getByRole('button', { name: 'Change sign' });
+  await sign.tap();
+  assert.equal(await page.locator('#quantity').inputValue(), '-' + Math.abs(value));
+  if (value >= 0) await sign.tap();
+  await page.locator('#check').tap();
+  assert.match(await page.locator('#outcome').innerText(), /^Correct/);
 });
 
 test('Angle construction and estimation give visual, untimed feedback', async (t) => {

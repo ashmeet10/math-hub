@@ -32,7 +32,7 @@ function dots(values, minTick = 6, maxTick = 1) {
     drawing += text(x, 124, n);
     for (let i = 0; i < count; i++) drawing += circle(x, 94 - i * 10, 4);
   }
-  return svg(260, 132, `Dot plot of these observations: ${values.join(', ')}.`, drawing);
+  return svg(260, 132, `Dot plot of these observations: ${[...values].sort((a, b) => a - b).join(', ')}.`, drawing);
 }
 function collect(i) {
   const category = birds[i % birds.length],
@@ -190,5 +190,27 @@ export const statistics = [
   ['Collect a tally', collect],
   ['Read & compare graphs', displays],
   ['Shape of the data', distribution],
-  ['Data detectives', summaries]
+  ['Data detectives', summaries],
+  [
+    'Recover a missing observation',
+    () => {
+      const mean = rand(5, 18),
+        a = rand(1, 4),
+        b = rand(1, 3);
+      const first = mean - a,
+        second = mean + b,
+        third = mean - 1,
+        answer = 4 * mean - first - second - third;
+      return {
+        ...number(
+          `Four buckets average ${mean} shells. The labels show ${first}, ${second}, ${third} and a smudge. How many shells were in the last bucket?`,
+          answer,
+          'shells',
+          'Work backwards from the mean to the total of all four.',
+          `Total = 4 × ${mean} = ${4 * mean}. Known shells = ${first + second + third}. Missing = ${answer}.`
+        ),
+        step: `If all four buckets held ${mean}, they would contain ${4 * mean} shells altogether. Subtract the three known buckets.`
+      };
+    }
+  ]
 ];
