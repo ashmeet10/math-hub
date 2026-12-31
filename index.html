@@ -16,10 +16,35 @@
       <span class="brand"><span class="logo" aria-hidden="true">÷</span> MathHub</span>
       <a class="trail-shortcut" href="#trails">Choose a trail ↓</a>
     </header>
+    <section class="daily-hero" aria-labelledby="today-title">
+      <div>
+        <p class="eyebrow" id="day-greeting">Welcome, explorer!</p>
+        <h1 id="today-title">Today’s Session</h1>
+        <p>Practise with Navi, then try two quick tests.</p>
+        <ol class="daily-steps" aria-label="Session plan">
+          <li>Revise <b>10 min</b></li><li>Test 1 <b>5 min</b></li><li>Test 2 <b>5 min</b></li>
+        </ol>
+        <a class="daily-start" href="today.html">Open today’s session <span aria-hidden="true">→</span></a>
+      </div>
+      <img class="pack-art" src="quest-pack.svg" alt="" width="280" height="210">
+    </section>
+    <h2 class="section-title" id="trails" tabindex="-1">Pick a subject</h2>
+    <p class="subtitle">Tap a picture to play. No timer here.</p>
+    <nav class="direct-trails" aria-label="All maths trails">
+      <a class="lesson-link" data-place="bodmas" aria-label="Open BODMAS" href="bodmas.html"><svg viewBox="0 0 400 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="park-art.svg#mountains"/></svg><span>BODMAS<small>Which move comes first?</small></span></a>
+      <a class="lesson-link" data-place="fractions" aria-label="Open fractions" href="fractions.html"><svg viewBox="0 0 400 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="park-art.svg#cove"/></svg><span>Fractions<small>Share a whole</small></span></a>
+      <a class="lesson-link" data-place="decimals" aria-label="Open decimals" href="trail.html?trail=decimals"><svg viewBox="0 0 400 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="park-art.svg#decimals"/></svg><span>Decimals<small>Find the tenths</small></span></a>
+      <a class="lesson-link" data-place="numbers" aria-label="Open numbers" href="trail.html?trail=numbers"><svg viewBox="0 0 400 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="park-art.svg#numbers"/></svg><span>Number &amp; place value<small>Zoom in on a digit</small></span></a>
+      <a class="lesson-link" data-place="operations" aria-label="Open operations" href="trail.html?trail=operations"><svg viewBox="0 0 400 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="park-art.svg#operations"/></svg><span>Four operations<small>Shop and share</small></span></a>
+      <a class="lesson-link" data-place="measurement" aria-label="Open measurement" href="trail.html?trail=measurement"><svg viewBox="0 0 400 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="park-art.svg#measurement"/></svg><span>Measurement<small>Lengths, clocks and turns</small></span></a>
+      <a class="lesson-link" data-place="space" aria-label="Open space" href="trail.html?trail=space"><svg viewBox="0 0 400 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="park-art.svg#space"/></svg><span>Space<small>Shapes and maps</small></span></a>
+      <a class="lesson-link" data-place="statistics" aria-label="Open statistics" href="trail.html?trail=statistics"><svg viewBox="0 0 400 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="park-art.svg#statistics"/></svg><span>Statistics<small>Read a graph</small></span></a>
+      <a class="lesson-link" data-place="probability" aria-label="Open probability" href="trail.html?trail=probability"><svg viewBox="0 0 400 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="park-art.svg#probability"/></svg><span>Probability<small>What are the chances?</small></span></a>
+    </nav>
     <section class="welcome" aria-labelledby="world-title">
       <header class="world-heading">
-        <p class="eyebrow" id="day-greeting">Welcome, explorer!</p>
-        <h1 id="world-title">Navi’s Maths Quest</h1>
+        <p class="eyebrow">Explore the world</p>
+        <h2 id="world-title">Navi’s Maths Quest</h2>
       </header>
       <div id="explorer" hidden>
         <div class="districts" role="group" aria-label="Places to explore">
@@ -73,19 +98,6 @@
         <p id="punchline" role="status"></p>
       </aside>
     </section>
-    <h2 class="section-title" id="trails" tabindex="-1">Choose your maths trail</h2>
-    <p class="subtitle">Know where you want to go? Jump straight in.</p>
-    <nav class="direct-trails" aria-label="All maths trails">
-      <a class="lesson-link" data-place="bodmas" aria-label="Open BODMAS" href="bodmas.html">BODMAS</a>
-      <a class="lesson-link" data-place="fractions" aria-label="Open fractions" href="fractions.html">Fractions</a>
-      <a class="lesson-link" data-place="decimals" aria-label="Open decimals" href="trail.html?trail=decimals">Decimals</a>
-      <a class="lesson-link" data-place="numbers" aria-label="Open numbers" href="trail.html?trail=numbers">Number &amp; place value</a>
-      <a class="lesson-link" data-place="operations" aria-label="Open operations" href="trail.html?trail=operations">Four operations</a>
-      <a class="lesson-link" data-place="measurement" aria-label="Open measurement" href="trail.html?trail=measurement">Measurement</a>
-      <a class="lesson-link" data-place="space" aria-label="Open space" href="trail.html?trail=space">Space</a>
-      <a class="lesson-link" data-place="statistics" aria-label="Open statistics" href="trail.html?trail=statistics">Statistics</a>
-      <a class="lesson-link" data-place="probability" aria-label="Open probability" href="trail.html?trail=probability">Probability</a>
-    </nav>
   </main>
   <script src="home.js" type="module"></script>
 </body>

@@ -1,12 +1,22 @@
 # MathHub
 
-A touch-friendly maths playground. Explore nine playable landmarks across the waterfront, mountain ridge and village green. Tap, hover or keyboard-focus a landmark to see it react and hear Navi introduce a real activity. The direct trail links remain available without exploring the scene.
+A touch-friendly maths playground. Start **Today’s Session** or tap one of nine illustrated subject tiles for untimed play. The waterfront, mountain ridge and village green are still available below the picture grid.
 
 **Live:** [Navi’s Maths Quest](https://ashmeet10.github.io/math-hub/)
 
 On the home page, **Choose a trail** jumps to the lessons. Phones show one large landmark at a time with previous/next controls; tablets show the three places in each district together. The sky follows the local clock: morning from 05:00, afternoon from 12:00, sunset from 17:00 and night from 20:00. Clouds and water can be paused; reduced-motion mode keeps all discoveries as still states. Returning from a trail brings Navi’s paper glider home without saving progress or answers. Jokes stay on the home page.
 
 **Access:** The GitHub Pages site is public. Anyone with a lesson URL can open it without signing in. To limit access to a class, use a host that checks sign-in and class membership before serving any page or asset, then disable the public Pages deployment.
+
+## Today’s Session
+
+[Open the daily session](https://ashmeet10.github.io/math-hub/today.html). The local date selects three skills from different subject groups, with 27 skill combinations in the rotation. Questions are generated on demand and share one no-repeat history across all three stages.
+
+1. **Revise for 10 minutes:** read a reminder, ask Navi for help, and see the working after each submitted answer.
+2. **Quick Test 1 (5 minutes):** independently answer new questions on skills actually seen in revision. Marking and worked explanations wait until the review.
+3. **Quick Test 2 (5 minutes):** start with skills missed in Test 1, then mix them with the revised skills. If there were no mistakes or no submissions, practise the revised mix again with fresh questions.
+
+Each clock starts only when the child presses Start. A hidden tab or a manual pause stops the clock; an expired stage opens an untimed review, never the next test. Unsubmitted answers are not scored. Results and missed-question explanations live only in the open page, not in browser storage. Reloading starts a fresh run.
 
 ## Explore the topic trails
 

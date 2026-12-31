@@ -1,4 +1,5 @@
 import { angleDrawing, esc, table } from './tools.js';
+import { answerInputs, readAnswer, solution } from './answers.js';
 import { cheer } from '../navi.js';
 import { setupCompanion } from '../companion.js';
 import { practiceRun, puzzleKey } from '../practice-run.js';
@@ -92,9 +93,6 @@ function start(name, strand, description, activities) {
     q.answer = counts[target];
     q.why = `You recorded ${counts[target]} ${labels[target].toLowerCase()} out of ${n} sightings. Each tap counted one bird.`;
   }
-  function numericField(id, label, mode = 'decimal') {
-    return `<label for="${id}">${esc(label)}<input id="${id}" inputmode="${mode}" maxlength="14" aria-describedby="error"></label>`;
-  }
   function next(focus = false) {
     const [label, generate] = activities[selected];
     q = null;
@@ -134,29 +132,8 @@ function start(name, strand, description, activities) {
         '</div><p role="status" id="survey-count"></p>';
       showSurvey();
     }
-    if (q.kind === 'choice' || q.kind === 'multi') {
-      const multi = q.kind === 'multi';
-      $('inputs').innerHTML =
-        `<fieldset class="answer-options"><legend>${multi ? 'Choose every answer that fits' : 'Pick one answer'}</legend>${q.options.map((o, i) => `<label><input type="${multi ? 'checkbox' : 'radio'}" name="pick" value="${i}">${esc(o)}</label>`).join('')}</fieldset>`;
-    } else {
-      let html;
-      if (q.kind === 'angle') {
-        $('visual').innerHTML = angleDrawing(0, true);
-        html =
-          '<label>Turn the ray · <output id="degrees" for="turn">0°</output><input id="turn" type="range" min="0" max="360" step="5" value="0"></label>';
-      } else if (q.kind === 'pair')
-        html =
-          numericField('x', q.labels?.[0] || 'x coordinate (across)', 'text') +
-          numericField('y', q.labels?.[1] || 'y coordinate (up/down)', 'text');
-      else if (q.kind === 'fraction')
-        html =
-          numericField('top', 'Top · numerator', 'numeric') + numericField('bottom', 'Bottom · denominator', 'numeric');
-      else {
-        html = numericField('quantity', q.unit ? `Your answer (${q.unit})` : 'Your answer');
-        if (q.signed) html += '<button type="button" id="sign" aria-controls="quantity">Change sign (+/−)</button>';
-      }
-      $('inputs').innerHTML = `<div class="entry">${html}</div>`;
-    }
+    if (q.kind === 'angle') $('visual').innerHTML = angleDrawing(0, true);
+    $('inputs').innerHTML = answerInputs(q);
     if (focus) $('prompt').focus();
   }
   $('activities').addEventListener('change', (e) => {
@@ -186,51 +163,12 @@ function start(name, strand, description, activities) {
   $('answer-form').addEventListener('submit', (e) => {
     e.preventDefault();
     if (!$('review').hidden || $('check').disabled) return;
-    let correct, submitted;
-    const solution = Array.isArray(q.answer)
-      ? q.answer.join(', ')
-      : q.kind === 'fraction'
-        ? q.fractionLabel
-        : String(q.answer);
-    if (q.kind === 'choice' || q.kind === 'multi') {
-      const picks = [...$('inputs').querySelectorAll('input:checked')].map((el) => q.options[el.value]);
-      if (!picks.length) {
-        $('error').textContent = 'Choose an answer first.';
-        navi.offer();
-        $('inputs').querySelector('input').focus();
-        return;
-      }
-      correct =
-        q.kind === 'multi'
-          ? picks.length === q.answer.length && picks.every((v) => q.answer.includes(v))
-          : picks[0] === q.answer;
-      submitted = picks.join(', ');
-    } else {
-      const inputs = [...$('inputs').querySelectorAll('input')],
-        values = inputs.map((el) => {
-          const v = el.value.trim().replace('−', '-');
-          return /^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(v) ? v.replaceAll(',', '') : v;
-        });
-      const invalid = values.findIndex((v) =>
-        q.kind === 'fraction' ? !/^\d+$/.test(v) : !/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(v)
-      );
-      if (invalid >= 0 || (q.kind === 'fraction' && Number(values[1]) === 0)) {
-        $('error').textContent =
-          invalid >= 0 ? 'Enter a number in each box first.' : 'The denominator must be greater than zero.';
-        navi.offer();
-        inputs[invalid >= 0 ? invalid : 1].focus();
-        return;
-      }
-      const nums = values.map(Number);
-      correct =
-        q.kind === 'pair'
-          ? nums.every((n, i) => n === q.answer[i])
-          : q.kind === 'fraction'
-            ? nums[0] * q.total === q.favourable * nums[1]
-            : q.tolerance
-              ? nums[0] >= 0 && nums[0] <= 360 && Math.abs(nums[0] - q.answer) <= q.tolerance
-              : nums[0] === q.answer;
-      submitted = values.join(q.kind === 'fraction' ? '/' : ', ');
+    const { correct, submitted, error, field } = readAnswer(q, $('inputs'));
+    if (error) {
+      $('error').textContent = error;
+      navi.offer();
+      field.focus();
+      return;
     }
     $('answer-form').hidden = true;
     navi.hide();
@@ -238,7 +176,7 @@ function start(name, strand, description, activities) {
     $('outcome').textContent = correct ? cheer() : 'Not correct yet. Let’s work it out!';
     $('comparison').textContent = correct
       ? `Your answer: ${submitted}`
-      : `Your answer: ${submitted} · Answer: ${solution}${q.unit ? ' ' + q.unit : ''}`;
+      : `Your answer: ${submitted} · Answer: ${solution(q)}`;
     $('why').textContent = q.why;
     if (q.reviewVisual)
       $('why').insertAdjacentHTML('afterend', `<figure class="answer-diagram">${q.reviewVisual}</figure>`);

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 210" fill="none">
+  <title>Navi’s explorer pack with a trail map, pencil and compass</title>
+  <defs>
+    <linearGradient id="bag" x2=".8" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#77d8c4"/><stop offset="1" stop-color="#379789"/></linearGradient>
+    <linearGradient id="flap" x2="0" y2="1"><stop stop-color="#ffdf83"/><stop offset="1" stop-color="#f4b950"/></linearGradient>
+  </defs>
+  <circle cx="144" cy="103" r="86" fill="#fff1b8"/>
+  <g fill="#ffcf67"><path d="m45 42 4 10 10 3-10 4-4 11-3-11-10-4 10-3z"/><path d="m219 22 3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g>
+  <ellipse cx="142" cy="188" rx="92" ry="8" fill="#e2c781"/>
+  <g stroke="#344160" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="m59 77 23-30 33 5 21-19 20 28-16 51-28 14-31-10-24 6z" fill="#fff6d7"/>
+    <path d="m82 47 20 37m13-32 18 27" stroke="#cfb994" stroke-width="2"/>
+    <path d="m75 74 9-11 12 12 10-7 12 11" stroke="#749e7d" stroke-width="3"/>
+    <path d="m178 87 23-57 11 4-23 57-11 10z" fill="#ffba78"/>
+    <path d="m201 30 3-8q2-5 7-3l4 2q3 2 2 6l-5 7z" fill="#e88f9d"/>
+    <path d="M106 67q-5-34 21-34 22-1 25 29l-11 1q-1-19-13-19-13 0-12 22z" fill="#9b7bc5"/>
+    <path d="M73 106q0-38 26-45 23-6 53-3 33 1 39 39l8 64q3 23-19 25l-85 1q-26 0-23-25z" fill="url(#bag)"/>
+    <path d="M74 112q-12 2-15 14l-2 23q0 11 16 11m119-49q12-1 15 14l3 19q1 13-14 15" fill="#6bb8a8"/>
+    <path d="M76 87q0-25 25-30 27-5 54-1 29 3 33 29l-2 13q-7 12-48 16-36 4-58-8z" fill="url(#flap)"/>
+    <path d="M87 138q5-15 18-16l46-3q18 1 21 16l2 27q0 12-13 13l-59 2q-14-1-14-13z" fill="#a4e0c9"/>
+    <path d="m96 140 67-5" stroke="#477970"/><path d="m153 137 1 10" stroke="#705071"/>
+    <path d="m100 100 11-1 2 24-10 1zm58-3 10-1 2 23-11 2z" fill="#a76e50"/>
+    <path d="m100 109 14-1 1 8-14 1zm57-3 14-2 1 9-14 2z" fill="#fbe9a9" stroke-width="2.4"/>
+    <path d="m125 79 5-7 5 6 8-1-2 7 4 6-8 1-5 6-4-6-8-2 4-5-2-6z" fill="#fff8dc" stroke-width="2"/>
+    <circle cx="202" cy="162" r="26" fill="#efbe65"/><circle cx="202" cy="162" r="20" fill="#fff8e4" stroke-width="2"/>
+    <path d="m214 149-8 17-16 10 9-18z" fill="#68a8b0" stroke-width="2"/><path d="m214 149-8 17-7-8z" fill="#ed866d" stroke-width="2"/>
+  </g>
+</svg>

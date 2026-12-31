@@ -1,0 +1,30 @@
+.daily-room { max-width: 54rem; }
+.daily-room > h1 { margin: .8rem 0; }
+.route, .skill-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .55rem; }
+.route { list-style: none; margin: .7rem 0 1rem; padding: 0; }
+.route li, .skill-cards article { border: 1px solid #acacc1; border-radius: .8rem; padding: .5rem; background: #fffcf2; }
+.route b { display: block; color: #59547e; font-size: .85rem; }
+.route [aria-current="step"] { outline: 2px solid #554b85; background: #e8e1ff; }
+.daily-room h2 { font-size: clamp(1.3rem,3vw,1.75rem); }
+.daily-room .pack { float: right; width: clamp(4rem,18vw,9rem); height: auto; }
+.skill-cards { clear: both; margin: 1rem 0; }
+.skill-cards article { padding: 0 0 .45rem; overflow: hidden; text-align: center; }
+.skill-cards svg { display: block; width: 100%; }
+.skill-cards strong { display: block; padding: .35rem; line-height: 1.2; font-size: .93rem; }
+.note, #receipt, #next-note { color: var(--muted); margin: .75rem 0; }
+.daily-room .clock-bar, .clock-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .65rem; }
+.clock-bar { padding: .75rem 1rem; }
+#clock { font-variant-numeric: tabular-nums; font-size: 1.35rem; font-weight: 800; }
+#active .board { border-radius: 0; }
+.coaching, #feedback { padding: .65rem .8rem; margin: 0 0 .8rem; border-radius: .7rem; background: #e4f3ed; }
+.daily-room details { margin: .5rem 0; }
+.daily-room summary { cursor: pointer; padding: .7rem 0; font-weight: 750; }
+.daily-room #break article { margin: .6rem 0; padding: .65rem .8rem; border-left: .3rem solid #b4cabe; background: #f2f6f0; }
+.daily-room #break section { margin: 1rem 0; }
+.daily-room #results .illustration { margin-top: .5rem; }
+.exit { display: inline-flex; min-height: 3rem; align-items: center; margin-inline: .5rem; }
+@media(max-width: 30rem) {
+  .route, .skill-cards { gap: .3rem; }
+  .skill-cards strong { font-size: .8rem; }
+  .daily-room .paper { padding: .85rem; }
+}

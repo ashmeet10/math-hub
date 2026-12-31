@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ebf8ff">
+  <title>Today’s Session · MathHub</title>
+  <link rel="icon" href="navi.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="trail.css">
+  <link rel="stylesheet" href="today.css">
+</head>
+<body>
+  <main class="studio trail-room daily-room">
+    <header class="masthead">
+      <a class="brand" href="./" aria-label="MathHub home"><span class="logo" aria-hidden="true">÷</span> MathHub</a>
+      <span class="edition" id="date"></span>
+    </header>
+    <h1>Today’s Session</h1>
+    <ol class="route" aria-label="Session stages">
+      <li>1 · Revise <b>10 min</b></li><li>2 · Test 1 <b>5 min</b></li><li>3 · Test 2 <b>5 min</b></li>
+    </ol>
+    <section class="sheet paper" id="welcome">
+      <img class="pack" src="quest-pack.svg" alt="" width="160" height="120">
+      <h2>Your explorer pack</h2>
+      <p>We’ll practise three skills together. Then you’ll try fresh puzzles on your own. Test 2 gives tricky skills another turn.</p>
+      <div id="skills" class="skill-cards"></div>
+      <p class="note">Your clock pauses if you leave this tab. Take as long as you like between stages. Nothing is saved.</p>
+      <button type="button" id="start" disabled>Start 10-minute revision</button>
+      <p id="loading" role="status">Packing today’s puzzles…</p>
+      <noscript>Enable JavaScript to play the timed session.</noscript>
+    </section>
+    <section class="sheet" id="active" hidden aria-labelledby="phase">
+      <header class="clock-bar">
+        <div><p class="eyebrow">Your stage</p><h2 id="phase"></h2></div>
+        <div class="clock-controls"><span id="clock" role="timer" aria-label="Time remaining"></span><button type="button" id="pause">Pause</button></div>
+      </header>
+      <p id="paused" class="paper" role="status" hidden>Clock paused. Your puzzle will be here when you resume.</p>
+      <div id="work">
+        <div class="board"><p class="sheet-label" id="skill"></p><h3 class="puzzle" id="prompt" tabindex="-1"></h3></div>
+        <div class="paper">
+          <p id="coaching" class="coaching" hidden></p>
+          <div class="illustration" id="visual"></div>
+          <form id="answer-form" autocomplete="off" novalidate>
+            <div id="inputs"></div>
+            <p class="feedback" id="error" role="status"></p>
+            <button type="submit" class="check" id="submit">Check answer</button>
+          </form>
+          <div id="navi-dock"></div>
+          <div id="feedback" hidden><h3 id="verdict" tabindex="-1"></h3><p id="working"></p><button id="next" type="button">Next puzzle →</button></div>
+          <p id="receipt" role="status"></p>
+        </div>
+      </div>
+    </section>
+    <section class="sheet paper" id="break" hidden>
+      <p class="eyebrow">Navi’s field notes · clock stopped</p>
+      <h2 id="review-title" tabindex="-1"></h2>
+      <p id="review-note"></p>
+      <div id="results"></div>
+      <p id="next-note"></p>
+      <button type="button" id="advance"></button>
+      <a class="exit" href="./">Return to MathHub</a>
+    </section>
+  </main>
+  <script type="module" src="today.js"></script>
+</body>
+</html>
